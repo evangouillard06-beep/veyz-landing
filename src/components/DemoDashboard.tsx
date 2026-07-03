@@ -365,7 +365,7 @@ export default function DemoDashboard() {
   return (
     <div
       ref={rootRef}
-      className="glass relative overflow-hidden rounded-2xl"
+      className="panel relative overflow-hidden rounded-2xl"
     >
       {/* Chrome de fenêtre d'app */}
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
@@ -648,10 +648,7 @@ export default function DemoDashboard() {
             transition={{ type: "spring", stiffness: 320, damping: 22 }}
             className="pointer-events-none absolute right-4 top-16 z-30 flex items-center gap-2 rounded-xl border border-coral/40 bg-ink-900/95 px-3.5 py-2.5 shadow-[0_12px_40px_-12px_rgba(251,113,133,0.5)] backdrop-blur-sm"
           >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-coral" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral" />
-            </span>
+            <span className="inline-flex h-2.5 w-2.5 rounded-full bg-coral" />
             <Fire weight="fill" className="h-4 w-4 text-coral" />
             <span className="text-[13px] font-semibold text-white">
               Lead chaud · {toast.expediteur}
@@ -746,7 +743,7 @@ export default function DemoDashboard() {
               </div>
 
               <div className="border-t border-white/10 p-4">
-                <span className="block w-full rounded-full bg-accent-gradient px-5 py-3 text-center text-sm font-semibold text-ink-950">
+                <span className="block w-full rounded-full bg-accent px-5 py-3 text-center text-sm font-semibold text-white">
                   Valider et envoyer
                 </span>
                 <p className="mt-2 text-center text-[11px] text-slate-600">

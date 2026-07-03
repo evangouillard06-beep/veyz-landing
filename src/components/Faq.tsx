@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Plus } from "@phosphor-icons/react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const FAQ = [
@@ -26,7 +25,6 @@ const FAQ = [
 
 function Item({ q, a, index }: { q: string; a: string; index: number }) {
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
 
   return (
     <Reveal delay={index * 0.05}>
@@ -38,29 +36,26 @@ function Item({ q, a, index }: { q: string; a: string; index: number }) {
           className="flex w-full items-center justify-between gap-4 py-6 text-left"
         >
           <span className="text-lg font-medium text-white">{q}</span>
-          <motion.span
-            animate={reduce ? undefined : { rotate: open ? 45 : 0 }}
-            transition={{ duration: 0.25 }}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-accent-soft"
+          <span
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-accent-soft transition-transform duration-200 motion-reduce:transition-none ${
+              open ? "rotate-45" : ""
+            }`}
           >
             <Plus className="h-4 w-4" />
-          </motion.span>
+          </span>
         </button>
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              initial={reduce ? false : { height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={reduce ? undefined : { height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <p className="max-w-[68ch] pb-6 text-[15px] leading-relaxed text-slate-400">
-                {a}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Grille 0fr -> 1fr : anime la hauteur "auto" en CSS pur. */}
+        <div
+          className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <p className="max-w-[68ch] pb-6 text-[15px] leading-relaxed text-slate-400">
+              {a}
+            </p>
+          </div>
+        </div>
       </div>
     </Reveal>
   );

@@ -75,7 +75,7 @@ export default function ProductPreview() {
   const current = LEADS[active];
 
   return (
-    <div className="glass relative w-full overflow-hidden rounded-2xl p-4 sm:p-5">
+    <div className="panel relative w-full overflow-hidden rounded-2xl p-4 sm:p-5">
       {/* Barre de fenêtre */}
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -175,7 +175,7 @@ export default function ProductPreview() {
                 voix.
               </p>
               <div className="mt-3 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-accent-gradient px-3 py-1.5 text-[11px] font-semibold text-ink-950">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-[11px] font-semibold text-white">
                   <PaperPlaneTilt weight="fill" className="h-3.5 w-3.5" />
                   Valider et envoyer
                 </span>

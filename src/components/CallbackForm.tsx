@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { CheckCircle, CircleNotch, Warning } from "@phosphor-icons/react";
-import { motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/lib/config";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -27,7 +26,6 @@ const fieldClass =
   "w-full rounded-xl border border-white/10 bg-ink-950/80 px-4 py-3 text-[15px] text-white placeholder:text-slate-600 outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/30";
 
 export default function CallbackForm() {
-  const reduce = useReducedMotion();
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -98,15 +96,10 @@ export default function CallbackForm() {
 
   if (status === "success") {
     return (
-      <div className="glass flex min-h-[280px] flex-col items-center justify-center rounded-2xl p-8 text-center">
-        <motion.span
-          initial={reduce ? false : { scale: 0.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 260, damping: 18 }}
-          className="grid h-14 w-14 place-items-center rounded-full bg-success/15"
-        >
+      <div className="panel flex min-h-[280px] flex-col items-center justify-center rounded-2xl p-8 text-center">
+        <span className="grid h-14 w-14 animate-pop-in place-items-center rounded-full bg-success/15">
           <CheckCircle weight="fill" className="h-8 w-8 text-success-soft" />
-        </motion.span>
+        </span>
         <p className="mt-5 text-lg font-medium text-white">
           Merci, on vous rappelle très vite.
         </p>
@@ -118,7 +111,7 @@ export default function CallbackForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="glass rounded-2xl p-6 sm:p-7">
+    <form onSubmit={onSubmit} noValidate className="panel rounded-2xl p-6 sm:p-7">
       {/* Honeypot anti-spam : invisible pour les humains, rempli par les bots. */}
       <div aria-hidden className="absolute left-[-9999px] top-[-9999px]" tabIndex={-1}>
         <label htmlFor="company-website">Ne pas remplir</label>

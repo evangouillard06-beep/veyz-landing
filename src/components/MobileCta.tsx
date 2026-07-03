@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/lib/config";
 
 // CTA flottant, mobile uniquement. Apparaît une fois le hero dépassé,
 // se masque quand le formulaire (#contact) est visible. Basé sur
-// IntersectionObserver (pas de listener scroll), respecte reduced-motion.
+// IntersectionObserver (pas de listener scroll). Transition en CSS pur.
 export default function MobileCta() {
-  const reduce = useReducedMotion();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -48,25 +46,21 @@ export default function MobileCta() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:hidden">
-      <AnimatePresence>
-        {show && (
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-auto mx-auto mb-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-1.5rem)]"
-          >
-            <a
-              href={siteConfig.ctaHref}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-ink-950 shadow-[0_10px_34px_-8px_rgba(99,102,241,0.7)] transition-transform active:scale-[0.98]"
-            >
-              {siteConfig.ctaLabel}
-              <ArrowRight weight="bold" className="h-4 w-4" />
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        className={`mx-auto mb-[max(0.75rem,env(safe-area-inset-bottom))] w-[calc(100%-1.5rem)] transition-all duration-300 ease-out ${
+          show
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-6 opacity-0"
+        }`}
+      >
+        <a
+          href={siteConfig.ctaHref}
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-ink-950 shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)] transition-transform active:scale-[0.98]"
+        >
+          {siteConfig.ctaLabel}
+          <ArrowRight weight="bold" className="h-4 w-4" />
+        </a>
+      </div>
     </div>
   );
 }

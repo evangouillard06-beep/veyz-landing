@@ -1,5 +1,5 @@
 // Primitives UI partagées du dashboard. Réutilisent le design system de la
-// landing (glass, bordures subtiles, palette indigo/cyan, badges sémantiques).
+// landing (surfaces pleines "panel", bordures subtiles, palette indigo/cyan).
 import type { ReactNode } from "react";
 import type {
   ScoreKey,
@@ -18,7 +18,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`glass rounded-2xl ${className}`}>{children}</div>
+    <div className={`panel rounded-2xl ${className}`}>{children}</div>
   );
 }
 

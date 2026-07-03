@@ -53,7 +53,7 @@ export default function DemoSection() {
           ) : (
             <div
               aria-hidden
-              className="glass min-h-[560px] animate-pulse rounded-2xl"
+              className="panel min-h-[560px] animate-pulse rounded-2xl"
             />
           )}
         </div>

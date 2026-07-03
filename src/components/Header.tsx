@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { List, X } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "framer-motion";
 import { siteConfig } from "@/lib/config";
 import Logo from "./Logo";
 import CtaButton from "./CtaButton";
@@ -23,7 +22,7 @@ export default function Header() {
       <div
         className={`mx-auto flex h-[68px] max-w-shell items-center justify-between px-4 transition-all duration-300 sm:px-6 ${
           scrolled
-            ? "mt-2 rounded-full border border-white/10 bg-ink-950/70 backdrop-blur-xl"
+            ? "glass mt-2 rounded-full"
             : "border border-transparent"
         }`}
       >
@@ -59,33 +58,30 @@ export default function Header() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="mx-3 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-ink-950/95 p-4 backdrop-blur-xl lg:hidden"
-          >
-            <nav className="flex flex-col">
-              {siteConfig.nav.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-white/5 py-3 text-slate-300 last:border-0"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <div className="pt-4">
-                <CtaButton size="md" className="w-full" />
-              </div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        className={`mx-3 mt-2 origin-top overflow-hidden rounded-2xl border border-white/10 bg-ink-950/95 p-4 backdrop-blur-xl transition-all duration-200 lg:hidden ${
+          open
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-2 opacity-0"
+        }`}
+        aria-hidden={!open}
+      >
+        <nav className="flex flex-col">
+          {siteConfig.nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="border-b border-white/5 py-3 text-slate-300 last:border-0"
+            >
+              {item.label}
+            </a>
+          ))}
+          <div className="pt-4">
+            <CtaButton size="md" className="w-full" />
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

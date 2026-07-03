@@ -37,13 +37,13 @@ export default function HowItWorks() {
           {/* Ligne de liaison (desktop) */}
           <div
             aria-hidden
-            className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-accent/10 via-accent/40 to-accent/10 lg:block"
+            className="absolute left-0 right-0 top-7 hidden h-px bg-white/10 lg:block"
           />
           <ol className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-8">
             {STEPS.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.12}>
                 <li className="relative">
-                  <div className="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-ink-900 shadow-[0_0_30px_-10px_rgba(99,102,241,0.5)]">
+                  <div className="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-ink-800">
                     <step.icon
                       weight="fill"
                       className="h-6 w-6 text-accent-soft"

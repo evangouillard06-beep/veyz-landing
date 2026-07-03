@@ -23,7 +23,7 @@ export default function Features() {
         <div className="mt-14 grid auto-rows-[minmax(0,1fr)] grid-flow-row-dense grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           {/* F1 - Alerte leads chauds (cellule haute) */}
           <Reveal className="md:col-span-1 lg:col-span-2 lg:row-span-2">
-            <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-coral/20 bg-gradient-to-b from-coral/[0.08] to-transparent p-7">
+            <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-coral/20 bg-coral/[0.05] p-7">
               <div>
                 <Fire weight="fill" className="h-8 w-8 text-coral" />
                 <h3 className="mt-5 text-xl font-medium text-white">
@@ -35,10 +35,7 @@ export default function Features() {
                 </p>
               </div>
               <div className="mt-8 flex items-center gap-2 rounded-xl border border-coral/25 bg-ink-900/60 px-3 py-2.5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-coral" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral" />
-                </span>
+                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-coral" />
                 <span className="text-xs font-medium text-coral">
                   Nouveau lead chaud · Estimation
                 </span>

@@ -53,13 +53,7 @@ const config: Config = {
         shell: "1240px",
       },
       keyframes: {
-        "aurora-drift": {
-          "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
-          "50%": { transform: "translate3d(4%, -3%, 0) scale(1.12)" },
-        },
-        shimmer: {
-          "100%": { transform: "translateX(100%)" },
-        },
+        // Onde discrète du seul indicateur "lead chaud" de la démo produit.
         "pulse-ring": {
           "0%": { transform: "scale(0.9)", opacity: "0.7" },
           "70%": { transform: "scale(1.8)", opacity: "0" },
@@ -67,7 +61,6 @@ const config: Config = {
         },
       },
       animation: {
-        "aurora-drift": "aurora-drift 18s ease-in-out infinite",
         "pulse-ring": "pulse-ring 2.4s cubic-bezier(0.4,0,0.6,1) infinite",
       },
     },
