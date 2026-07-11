@@ -80,7 +80,7 @@ export default function CallbackForm() {
           Message: fields.message || "(aucun)",
           // `email` en minuscule : Formspree l'utilise comme adresse de réponse.
           ...(fields.email ? { email: fields.email } : {}),
-          _subject: `Nouvelle demande de rappel - ${fields.agence}`,
+          _subject: `Demande d'audit gratuit - ${fields.agence}`,
         }),
       });
       if (res.ok) {
@@ -101,10 +101,10 @@ export default function CallbackForm() {
           <CheckCircle weight="fill" className="h-8 w-8 text-success-soft" />
         </span>
         <p className="mt-5 text-lg font-medium text-white">
-          Merci, on vous rappelle très vite.
+          Merci, votre demande d&apos;audit est bien arrivée.
         </p>
         <p className="mt-2 max-w-[34ch] text-sm text-slate-400">
-          Votre demande est bien arrivée. On revient vers vous très rapidement.
+          On revient vers vous très rapidement pour convenir d&apos;un créneau.
         </p>
       </div>
     );
@@ -205,12 +205,12 @@ export default function CallbackForm() {
             Envoi en cours...
           </>
         ) : (
-          "Être rappelé"
+          "Demander mon audit gratuit"
         )}
       </button>
 
       <p className="mt-3 text-center text-xs text-slate-500">
-        {siteConfig.trial.short} Vos données restent confidentielles.
+        Audit gratuit et sans engagement. Vos données restent confidentielles.
       </p>
     </form>
   );

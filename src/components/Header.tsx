@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/config";
 import Logo from "./Logo";
@@ -9,6 +11,7 @@ import CtaButton from "./CtaButton";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -17,28 +20,37 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Referme le menu mobile à chaque changement de page.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`mx-auto flex h-[68px] max-w-shell items-center justify-between px-4 transition-all duration-300 sm:px-6 ${
-          scrolled
-            ? "glass mt-2 rounded-full"
-            : "border border-transparent"
+          scrolled ? "glass mt-2 rounded-full" : "border border-transparent"
         }`}
       >
-        <a href="#top" aria-label="Veyz, retour en haut">
+        <Link href="/" aria-label="Veyz, accueil">
           <Logo />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">
           {siteConfig.nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-slate-400 transition-colors hover:text-white"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`text-sm transition-colors hover:text-white ${
+                isActive(item.href) ? "text-white" : "text-slate-400"
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -68,14 +80,17 @@ export default function Header() {
       >
         <nav className="flex flex-col">
           {siteConfig.nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="border-b border-white/5 py-3 text-slate-300 last:border-0"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`border-b border-white/5 py-3 last:border-0 ${
+                isActive(item.href) ? "text-white" : "text-slate-300"
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <div className="pt-4">
             <CtaButton size="md" className="w-full" />

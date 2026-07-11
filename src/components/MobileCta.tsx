@@ -1,48 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight } from "@phosphor-icons/react";
 import { siteConfig } from "@/lib/config";
 
-// CTA flottant, mobile uniquement. Apparaît une fois le hero dépassé,
-// se masque quand le formulaire (#contact) est visible. Basé sur
-// IntersectionObserver (pas de listener scroll). Transition en CSS pur.
+// CTA flottant, mobile uniquement. Apparaît après un premier défilement,
+// masqué sur la page contact (où le formulaire est déjà présent).
+// Basé sur un listener scroll passif, transition en CSS pur.
 export default function MobileCta() {
   const [show, setShow] = useState(false);
+  const pathname = usePathname();
+  const hidden = pathname === "/contact";
 
   useEffect(() => {
-    const hero = document.getElementById("top");
-    const contact = document.getElementById("contact");
-    let heroVisible = true;
-    let contactVisible = false;
-    const update = () => setShow(!heroVisible && !contactVisible);
+    if (hidden) {
+      setShow(false);
+      return;
+    }
+    const onScroll = () => setShow(window.scrollY > 520);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [hidden]);
 
-    const ioHero = hero
-      ? new IntersectionObserver(
-          (e) => {
-            heroVisible = e[0].isIntersecting;
-            update();
-          },
-          { threshold: 0 },
-        )
-      : null;
-    const ioContact = contact
-      ? new IntersectionObserver(
-          (e) => {
-            contactVisible = e[0].isIntersecting;
-            update();
-          },
-          { threshold: 0.12 },
-        )
-      : null;
-
-    if (hero) ioHero?.observe(hero);
-    if (contact) ioContact?.observe(contact);
-    return () => {
-      ioHero?.disconnect();
-      ioContact?.disconnect();
-    };
-  }, []);
+  if (hidden) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:hidden">
@@ -53,13 +36,13 @@ export default function MobileCta() {
             : "pointer-events-none translate-y-6 opacity-0"
         }`}
       >
-        <a
+        <Link
           href={siteConfig.ctaHref}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-ink-950 shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)] transition-transform active:scale-[0.98]"
         >
           {siteConfig.ctaLabel}
           <ArrowRight weight="bold" className="h-4 w-4" />
-        </a>
+        </Link>
       </div>
     </div>
   );

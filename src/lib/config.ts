@@ -1,44 +1,61 @@
 // Configuration centrale du site Veyz.
-// Placeholder à remplacer avant mise en ligne :
-//   - formspreeEndpoint : l'endpoint Formspree qui reçoit le formulaire de contact
 //
-// Le seul moyen de contact est le formulaire "Être rappelé" (section #contact).
-// Pour ajouter plus tard un email ou un lien de prise de RDV, complétez
-// le bloc `contact` ci-dessous : les composants liront ces valeurs.
+// Veyz = studio / agence qui conçoit des automatisations sur-mesure pour les
+// agences immobilières (Audit → Création → Hébergement → Formation).
+//
+// PLACEHOLDERS à renseigner avant / après mise en ligne :
+//   - formspreeEndpoint : endpoint du formulaire de contact "Audit gratuit"
+//   - contact.bookingUrl : lien du widget de réservation (Cal.com / Calendly)
+//   - contact.email      : email pro (contact@veyz.fr) quand il sera actif
+// Les composants lisent ces valeurs — ne rien coder en dur ailleurs.
 
 export const siteConfig = {
   name: "Veyz",
-  baseline: "L'assistant email IA des agences immobilières.",
+  baseline:
+    "Le studio d'automatisation sur-mesure des agences immobilières.",
   url: "https://veyz.fr",
+  // Description par défaut (accueil). Chaque page définit sa propre metadata.
   description:
-    "Veyz prépare vos réponses aux demandes d'estimation, de visite et d'achat. Vous validez, vous envoyez. Ne perdez plus un mandat. Essai 2 semaines gratuit.",
+    "Veyz conçoit des outils d'automatisation sur-mesure pour les agences immobilières : on vous enlève les tâches récurrentes et chronophages. Audit, création, hébergement et formation. Audit gratuit — Alès, Gard, Occitanie.",
 
-  // Cible de tous les CTA : la section formulaire "Être rappelé".
-  ctaHref: "#contact",
-  ctaLabel: "Être rappelé",
-
-  // Offre d'essai (inversion du risque)
-  trial: {
-    short: "2 semaines d'essai gratuit, sans engagement.",
-    long: "Testez Veyz 2 semaines gratuitement, sans engagement. On s'occupe de l'installation.",
+  // Zone desservie (ancrage SEO local). Aucune donnée inventée.
+  area: {
+    city: "Alès",
+    department: "Gard",
+    region: "Occitanie",
+    served: ["Alès", "Nîmes", "Gard", "Occitanie"],
   },
 
-  // PLACEHOLDER - Endpoint Formspree du formulaire "Être rappelé"
-  // (créer un form gratuit sur formspree.io, coller l'URL ici, ex. https://formspree.io/f/xxxx)
+  // CTA unique du site (partout) : audit gratuit → page contact.
+  ctaHref: "/contact",
+  ctaLabel: "Audit gratuit",
+
+  // Réassurance courte, réutilisable.
+  reassurance: {
+    control: "Vous gardez le contrôle : rien ne tourne sans votre validation.",
+    rgpd: "Données traitées de façon sécurisée et conforme au RGPD.",
+    local: "Un interlocuteur unique, ancré à Alès et dans le Gard.",
+  },
+
+  // PLACEHOLDER — Endpoint Formspree du formulaire "Audit gratuit"
+  // (créer un form gratuit sur formspree.io, coller l'URL, ex. https://formspree.io/f/xxxx)
   formspreeEndpoint: "https://formspree.io/f/mdaraykk",
 
-  // Canaux de contact additionnels (optionnels, vides pour l'instant).
+  // Canaux de contact (placeholders — à renseigner par Evan).
   contact: {
+    // Email pro à venir : contact@veyz.fr (laisser vide tant qu'il n'est pas actif).
     email: "",
+    // PLACEHOLDER — lien de réservation en ligne (Cal.com / Calendly).
+    // Vide = on affiche un état "bientôt disponible" à la place du widget.
     bookingUrl: "",
   },
 
+  // Navigation principale (vraies pages, pensées SEO).
   nav: [
-    { label: "Le problème", href: "#probleme" },
-    { label: "Fonctionnalités", href: "#fonctionnalites" },
-    { label: "Comment ça marche", href: "#etapes" },
-    { label: "Démo", href: "#demo" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Méthode", href: "/methode" },
+    { label: "Exemples", href: "/exemples" },
+    { label: "À propos", href: "/a-propos" },
+    { label: "Contact", href: "/contact" },
   ],
 } as const;
 

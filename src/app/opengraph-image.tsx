@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Veyz · Assistant email IA pour agences immobilières";
+export const alt =
+  "Veyz · Automatisation sur-mesure pour agences immobilières — Alès, Gard";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,23 +53,23 @@ export default function OgImage() {
               textTransform: "uppercase",
             }}
           >
-            Pour les agences immobilières
+            Automatisation sur-mesure · Agences immobilières
           </div>
           <div
             style={{
               color: "#ffffff",
-              fontSize: 72,
+              fontSize: 68,
               fontWeight: 700,
               lineHeight: 1.05,
-              maxWidth: 980,
+              maxWidth: 1000,
             }}
           >
-            Le premier qui répond décroche le mandat.
+            On enlève à votre agence les tâches qui vous volent du temps.
           </div>
         </div>
 
         <div style={{ color: "#64748B", fontSize: 24 }}>
-          Veyz prépare vos réponses. Vous validez, vous envoyez.
+          Audit · Création · Hébergement · Formation — Alès, Gard, Occitanie
         </div>
       </div>
     ),

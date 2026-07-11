@@ -1,5 +1,11 @@
+import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import Logo from "./Logo";
+
+const EXEMPLES = [
+  { label: "Assistant email", href: "/exemples/assistant-email" },
+  { label: "Tous les exemples", href: "/exemples" },
+];
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -11,8 +17,12 @@ export default function Footer() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-slate-500">
-              {siteConfig.baseline} Veyz lit, trie et prépare vos réponses aux
-              leads. Vous validez, vous envoyez.
+              {siteConfig.baseline} On conçoit, on installe et on maintient les
+              automatisations qui vous rendent du temps.
+            </p>
+            <p className="mt-4 text-sm text-slate-500">
+              Studio indépendant basé à {siteConfig.area.city} —{" "}
+              {siteConfig.area.department}, {siteConfig.area.region}.
             </p>
           </div>
 
@@ -21,13 +31,28 @@ export default function Footer() {
               Navigation
             </span>
             {siteConfig.nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="text-slate-400 transition-colors hover:text-white"
               >
                 {item.label}
-              </a>
+              </Link>
+            ))}
+          </nav>
+
+          <nav className="flex flex-col gap-3 text-sm">
+            <span className="text-xs uppercase tracking-wider text-slate-600">
+              Exemples
+            </span>
+            {EXEMPLES.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-slate-400 transition-colors hover:text-white"
+              >
+                {item.label}
+              </Link>
             ))}
           </nav>
 
@@ -35,12 +60,15 @@ export default function Footer() {
             <span className="text-xs uppercase tracking-wider text-slate-600">
               Contact
             </span>
-            <a
+            <Link
               href={siteConfig.ctaHref}
               className="text-slate-300 transition-colors hover:text-accent-soft"
             >
-              Être rappelé
-            </a>
+              {siteConfig.ctaLabel}
+            </Link>
+            <span className="text-slate-500">
+              Zone : {siteConfig.area.served.join(", ")}
+            </span>
           </div>
         </div>
 
@@ -49,12 +77,18 @@ export default function Footer() {
             &copy; {year} {siteConfig.name}. Tous droits réservés.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="transition-colors hover:text-slate-300">
-              Mentions légales
-            </a>
-            <a href="#" className="transition-colors hover:text-slate-300">
-              Politique de confidentialité
-            </a>
+            <Link
+              href="/contact"
+              className="transition-colors hover:text-slate-300"
+            >
+              Contact
+            </Link>
+            <Link
+              href="/a-propos"
+              className="transition-colors hover:text-slate-300"
+            >
+              À propos
+            </Link>
           </div>
         </div>
       </div>

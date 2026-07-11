@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { siteConfig } from "@/lib/config";
 
@@ -5,17 +6,18 @@ type CtaButtonProps = {
   variant?: "primary" | "ghost";
   size?: "sm" | "md" | "lg";
   label?: string;
+  href?: string;
   className?: string;
 };
 
-// CTA unique du site : fait défiler vers le formulaire de contact (#contact).
-// Server Component sans librairie de motion : les micro-interactions (survol,
-// appui) sont en CSS. Le dégradé de marque n'apparaît QUE sur ce CTA principal
-// (accent rare), sans glow coloré — profondeur par une ombre sombre discrète.
+// CTA du site : par défaut « Audit gratuit » vers la page contact.
+// Server Component, next/link pour la navigation entre pages (prefetch + SPA).
+// Le dégradé de marque n'apparaît QUE sur la variante `primary` (accent rare).
 export default function CtaButton({
   variant = "primary",
   size = "md",
   label = siteConfig.ctaLabel,
+  href = siteConfig.ctaHref,
   className = "",
 }: CtaButtonProps) {
   const sizes = {
@@ -32,8 +34,8 @@ export default function CtaButton({
   };
 
   return (
-    <a
-      href={siteConfig.ctaHref}
+    <Link
+      href={href}
       className={`group inline-flex items-center justify-center whitespace-nowrap rounded-full transition-[transform,filter,background-color] duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none ${sizes[size]} ${variants[variant]} ${className}`}
     >
       <span>{label}</span>
@@ -42,6 +44,6 @@ export default function CtaButton({
         className={`${size === "lg" ? "h-5 w-5" : "h-4 w-4"} transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none`}
         aria-hidden
       />
-    </a>
+    </Link>
   );
 }

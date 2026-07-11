@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Veyz — Publicité motion design (16:9 · 1920×1080)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0A0E1A; --bg2:#0E1730; --surface:#131C36; --surface2:#18244a;
+    --indigo:#6366F1; --cyan:#22D3EE; --text:#F4F7FC; --muted:#9AA6BC;
+    --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14);
+    --coral:#FB7185; --amber:#F5B451; --green:#34D399;
+    --grad:linear-gradient(90deg,#6366F1 0%,#22D3EE 100%);
+    --r-win:20px; --r-card:14px; --r-row:12px;
+    --shadow:0 40px 120px -40px rgba(0,0,0,.75), 0 8px 30px -12px rgba(0,0,0,.6);
+    --ease:cubic-bezier(.2,.75,.2,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    background:#04060c; color:var(--text);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    overflow:hidden; -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Mise à l'échelle : scène fixe 1920x1080 ---------- */
+  #viewport{position:fixed; inset:0; display:grid; place-items:center}
+  #stage{
+    position:relative; width:1920px; height:1080px; flex:none;
+    transform:scale(var(--scale,1)); transform-origin:center center;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #12203f 0%, transparent 55%),
+      radial-gradient(100% 100% at 50% 120%, #0d1730 0%, transparent 60%),
+      var(--bg);
+    overflow:hidden; isolation:isolate;
+  }
+  /* fond ambiant : grille + lueurs douces qui dérivent (transform only) */
+  #stage::before{
+    content:""; position:absolute; inset:0; z-index:0; opacity:.5;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 42%, #000 55%, transparent 100%);
+    mask-image:radial-gradient(ellipse 75% 70% at 50% 42%, #000 55%, transparent 100%);
+  }
+  .glow{position:absolute; border-radius:50%; filter:blur(120px); z-index:0; pointer-events:none; opacity:.5}
+  .glow.a{width:720px; height:720px; left:-160px; top:-220px; background:rgba(99,102,241,.30); animation:drift1 20s ease-in-out infinite}
+  .glow.b{width:640px; height:640px; right:-160px; bottom:-200px; background:rgba(34,211,238,.20); animation:drift2 24s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(60px,40px,0)}}
+  @keyframes drift2{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-50px,-40px,0)}}
+  .vignette{position:absolute; inset:0; z-index:6; pointer-events:none;
+    background:radial-gradient(ellipse 90% 90% at 50% 50%, transparent 60%, rgba(0,0,0,.45) 100%)}
+
+  /* ---------- Scènes ---------- */
+  .scene{
+    position:absolute; inset:0; z-index:2; display:grid; place-items:center;
+    opacity:0; pointer-events:none; transition:opacity .7s ease;
+  }
+  .scene.on{opacity:1}
+  .dolly{transform:scale(1.05); transition:transform 1.2s var(--ease); will-change:transform}
+  .scene.on .dolly{transform:scale(1)}
+  .wrap{width:1520px; max-width:1520px; padding:0 40px}
+
+  .rise{opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .8s var(--ease)}
+  .scene.on .rise{opacity:1; transform:none}
+  .d1{transition-delay:.10s}.d2{transition-delay:.22s}.d3{transition-delay:.34s}
+  .d4{transition-delay:.46s}.d5{transition-delay:.58s}.d6{transition-delay:.70s}
+
+  .eyebrow{font-size:20px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#B9C3FF; opacity:.9}
+  .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  h1.big{font-size:74px; line-height:1.06; font-weight:700; letter-spacing:-.02em; max-width:20ch}
+  .lead{font-size:30px; line-height:1.4; color:var(--muted); font-weight:450; max-width:40ch}
+
+  /* ---------- Fenêtre mockup générique ---------- */
+  .win{
+    position:relative; background:linear-gradient(180deg,#16223f 0%, #111b34 100%);
+    border:1px solid var(--line); border-radius:var(--r-win); box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .win::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .win-bar{display:flex; align-items:center; gap:14px; padding:16px 20px; border-bottom:1px solid var(--line)}
+  .dots{display:flex; gap:8px}
+  .dots i{width:11px; height:11px; border-radius:50%; background:rgba(255,255,255,.16)}
+  .win-title{margin-left:6px; font-size:16px; color:var(--muted); font-weight:500; display:flex; align-items:center; gap:9px}
+  .brandmark{display:inline-flex; align-items:center; gap:8px; font-weight:700; color:var(--text)}
+  .brandmark .bx{width:16px; height:16px; border-radius:6px; background:var(--grad)}
+  .tag-demo{margin-left:auto; font-size:12.5px; color:#9fb0ff; border:1px solid rgba(99,102,241,.4);
+    background:rgba(99,102,241,.10); padding:4px 10px; border-radius:999px; font-weight:600; letter-spacing:.02em}
+
+  /* ---------- Boîte de réception ---------- */
+  .inbox{width:1180px}
+  .rows{padding:14px; display:flex; flex-direction:column; gap:10px; position:relative}
+  .row{
+    --h:78px; height:var(--h); display:flex; align-items:center; gap:16px;
+    padding:0 18px; border:1px solid var(--line); border-radius:var(--r-row);
+    background:rgba(255,255,255,.02); transition:transform .8s var(--ease), border-color .6s ease, background .6s ease, opacity .6s ease, filter .6s ease;
+  }
+  .av{width:46px; height:46px; border-radius:50%; flex:none; display:grid; place-items:center;
+    font-weight:700; font-size:16px; color:#cfe0ff; background:#1e2c52; border:1px solid var(--line2)}
+  .row .who{min-width:0; flex:1}
+  .row .name{font-size:19px; font-weight:600; display:flex; align-items:center; gap:10px}
+  .row .subj{font-size:16px; color:var(--muted); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .src{font-size:12.5px; font-weight:600; color:#c8d2ea; background:rgba(255,255,255,.06); border:1px solid var(--line); padding:3px 9px; border-radius:999px}
+  .time{font-size:15px; color:#7d8aa6; flex:none; width:110px; text-align:right}
+  .unread{width:9px; height:9px; border-radius:50%; background:var(--cyan); flex:none; box-shadow:0 0 0 4px rgba(34,211,238,.14)}
+  .row.dim{opacity:.42; filter:saturate(.7)}
+  .row.hot{border-color:rgba(251,113,133,.55); background:linear-gradient(90deg,rgba(251,113,133,.10),rgba(251,113,133,.02))}
+  .badge-hot{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:#ffd7de;
+    background:rgba(251,113,133,.18); border:1px solid rgba(251,113,133,.5); padding:4px 11px; border-radius:999px;
+    opacity:0; transform:scale(.8); transition:opacity .5s ease .35s, transform .5s var(--ease) .35s}
+  .scene.on .badge-hot{opacity:1; transform:none}
+  .flame{width:13px; height:13px; display:inline-block; background:var(--coral);
+    -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path fill='black' d='M112 0c8 40-24 56-40 88-20 40 4 88 56 88 44 0 76-32 76-76 0-40-28-60-28-92-24 16-28 44-28 44S120 24 112 0z'/></svg>") center/contain no-repeat;
+    mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path fill='black' d='M112 0c8 40-24 56-40 88-20 40 4 88 56 88 44 0 76-32 76-76 0-40-28-60-28-92-24 16-28 44-28 44S120 24 112 0z'/></svg>") center/contain no-repeat}
+  /* balayage de tri */
+  .scan{position:absolute; left:14px; right:14px; height:78px; top:14px; border-radius:12px; z-index:3; opacity:0;
+    background:linear-gradient(180deg,rgba(99,102,241,.22),rgba(34,211,238,.10)); border:1px solid rgba(120,150,255,.4)}
+  @keyframes scanSweep{0%{opacity:0; transform:translateY(-8px)}12%{opacity:.9}80%{opacity:.5}100%{opacity:0; transform:translateY(252px)}}
+  .scene.on .scan{animation:scanSweep 1.2s ease .1s}
+
+  /* ---------- Fenêtre de rédaction ---------- */
+  .compose{width:1060px}
+  .cp-body{padding:26px 30px 30px}
+  .cp-field{display:flex; gap:12px; align-items:center; padding:14px 4px; border-bottom:1px solid var(--line); font-size:18px}
+  .cp-field .k{color:#7d8aa6; width:74px; flex:none}
+  .cp-field .v{color:var(--text); font-weight:500}
+  .cp-draft{margin-top:22px; font-size:22px; line-height:1.55; color:#e7ecf7; min-height:190px; font-weight:450}
+  .cp-draft .accent{color:#fff; font-weight:600}
+  .caret{display:inline-block; width:2px; height:1.05em; vertical-align:-3px; margin-left:2px; background:var(--cyan);
+    animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cp-actions{display:flex; align-items:center; gap:16px; margin-top:26px}
+  .btn{position:relative; display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:19px;
+    border-radius:999px; padding:15px 26px; border:0; cursor:default; white-space:nowrap}
+  .btn.primary{background:var(--grad); color:#08101f; box-shadow:0 10px 30px -12px rgba(34,211,238,.5)}
+  .btn .chk{width:18px; height:18px}
+  .hint{font-size:16px; color:#7d8aa6; display:inline-flex; align-items:center; gap:8px}
+
+  /* pastille relance */
+  .relance{margin-top:22px; display:inline-flex; align-items:center; gap:14px; padding:16px 22px; border-radius:14px;
+    background:rgba(52,211,153,.08); border:1px solid rgba(52,211,153,.4)}
+  .relance .rk{width:44px; height:44px; border-radius:12px; background:rgba(52,211,153,.16); display:grid; place-items:center}
+  .relance .rt b{font-size:20px} .relance .rt span{display:block; color:var(--muted); font-size:15.5px; margin-top:2px}
+  .pulse-dot{width:12px; height:12px; border-radius:50%; background:var(--green); position:relative}
+  .scene.on .pulse-dot::after{content:""; position:absolute; inset:0; border-radius:50%; background:var(--green); animation:ring 2.2s ease-out infinite}
+  @keyframes ring{0%{transform:scale(1); opacity:.6}70%{transform:scale(2.6); opacity:0}100%{opacity:0}}
+
+  /* ---------- Notification (alerte) ---------- */
+  .alert-scene .device{position:relative; width:1180px; height:560px; display:grid; place-items:center}
+  .toast{position:absolute; top:40px; right:64px; width:520px; display:flex; gap:16px; align-items:flex-start;
+    padding:22px 24px; border-radius:20px; background:linear-gradient(180deg,#182murk,#111b34);
+    background:linear-gradient(180deg,#1a274a 0%, #121d38 100%); border:1px solid var(--line2); box-shadow:var(--shadow);
+    opacity:0; transform:translateX(60px)}
+  .scene.on .toast{animation:toastIn .8s var(--ease) .25s forwards}
+  @keyframes toastIn{to{opacity:1; transform:translateX(0)}}
+  .toast .ic{width:52px; height:52px; border-radius:14px; flex:none; display:grid; place-items:center;
+    background:rgba(251,113,133,.16); border:1px solid rgba(251,113,133,.4)}
+  .toast .tt{flex:1}
+  .toast .tt .th{display:flex; align-items:center; justify-content:space-between}
+  .toast .tt b{font-size:20px} .toast .tt .tm{font-size:14px; color:#7d8aa6}
+  .toast .tt p{margin-top:6px; font-size:17px; color:#dbe3f2}
+  .toast .app{font-size:13px; color:#9fb0ff; font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+
+  /* ---------- Dashboard ---------- */
+  .dash{width:1280px}
+  .dash-body{padding:26px 28px 30px}
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .kpi{background:rgba(255,255,255,.025); border:1px solid var(--line); border-radius:var(--r-card); padding:18px 20px}
+  .kpi .lab{font-size:15.5px; color:var(--muted); display:flex; align-items:center; gap:8px}
+  .kpi .num{font-size:44px; font-weight:700; margin-top:8px; letter-spacing:-.02em}
+  .kpi .num.c{color:#cbd6ff} .kpi .num.hotn{color:#ffb3bd}
+  .kdot{width:8px; height:8px; border-radius:50%}
+  .chart{margin-top:20px; background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:var(--r-card); padding:22px 24px}
+  .chart .ch-h{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+  .chart .ch-h b{font-size:18px} .chart .ch-h span{font-size:14.5px; color:var(--muted)}
+  svg.line{width:100%; height:190px; display:block}
+  .lpath{fill:none; stroke:url(#gline); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; transition:stroke-dashoffset 1.6s var(--ease)}
+  .scene.on .lpath{stroke-dashoffset:0}
+  .larea{fill:url(#garea); opacity:0; transition:opacity 1s ease .5s}
+  .scene.on .larea{opacity:1}
+  .ldot{fill:#22D3EE; opacity:0; transition:opacity .4s ease}
+  .scene.on .ldot{opacity:1; transition-delay:1.4s}
+
+  /* ---------- Curseur + validation ---------- */
+  .cursor{position:absolute; z-index:8; width:30px; height:30px; left:0; top:0; pointer-events:none;
+    filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); opacity:0}
+  .scene.on .cursor{animation:curOpen .3s ease .2s forwards, curMove 1.4s var(--ease) .35s forwards}
+  @keyframes curOpen{to{opacity:1}}
+  @keyframes curMove{from{transform:translate(640px,235px)} to{transform:translate(150px,332px)}}
+  .scene.on .btn-validate{animation:press .35s ease 1.75s both}
+  @keyframes press{50%{transform:scale(.955)}100%{transform:scale(1)}}
+  .ripple{position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; border:2px solid rgba(34,211,238,.7); opacity:0; z-index:7}
+  .scene.on .ripple{animation:rip .7s ease-out 1.85s}
+  @keyframes rip{0%{opacity:.7; transform:translate(150px,332px) scale(.3)}100%{opacity:0; transform:translate(150px,332px) scale(5)}}
+  .lbl-send,.lbl-sent{transition:opacity .3s ease}
+  .lbl-sent{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px; opacity:0}
+  .scene.on .lbl-send{animation:hideLbl .01s linear 2.05s forwards}
+  .scene.on .lbl-sent{animation:showLbl .3s ease 2.05s forwards}
+  @keyframes hideLbl{to{opacity:0}} @keyframes showLbl{to{opacity:1}}
+
+  /* ---------- Bénéfices / tags / CTA ---------- */
+  .benefits{display:flex; flex-direction:column; gap:26px; align-items:flex-start}
+  .benefit{display:flex; align-items:center; gap:22px; font-size:46px; font-weight:700; letter-spacing:-.015em}
+  .benefit .bi{width:58px; height:58px; border-radius:16px; flex:none; display:grid; place-items:center;
+    background:rgba(99,102,241,.12); border:1px solid rgba(99,102,241,.35)}
+  .tags{display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; max-width:52ch}
+  .chip{font-size:20px; font-weight:600; color:#dfe6ff; background:rgba(255,255,255,.04); border:1px solid var(--line2);
+    padding:12px 20px; border-radius:999px}
+
+  .logo{font-size:96px; font-weight:800; letter-spacing:-.03em; color:#fff}
+  .logo .dot{color:var(--cyan)}
+  .cta-btn{margin-top:8px; display:inline-flex; align-items:center; gap:12px; font-size:26px; font-weight:700;
+    color:#08101f; background:var(--grad); padding:20px 38px; border-radius:999px;
+    box-shadow:0 20px 50px -18px rgba(34,211,238,.55); animation:breathe 2.6s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  .contact{margin-top:30px; font-size:30px; font-weight:600; color:#e7ecf7; letter-spacing:.01em}
+  .contact .sep{color:#41507a; margin:0 14px}
+
+  .icoin{width:26px;height:26px;display:inline-block;background:currentColor;
+    -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+
+  /* ---------- Caption (sous-titre) ---------- */
+  .caption-bar{position:absolute; left:0; right:0; bottom:74px; z-index:7; display:flex; justify-content:center; pointer-events:none}
+  .caption{max-width:1300px; text-align:center; font-size:32px; font-weight:600; line-height:1.35; color:#eef2fb;
+    padding:0 40px; text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .caption .grad{font-weight:700}
+  .caption.flip{animation:capIn .6s var(--ease)}
+  @keyframes capIn{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+  /* ---------- Contrôles (hors zone d'enregistrement) ---------- */
+  #controls{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:50;
+    display:flex; align-items:center; gap:14px; padding:10px 16px; border-radius:999px;
+    background:rgba(12,18,34,.82); border:1px solid var(--line2); backdrop-filter:blur(10px);
+    font-family:Inter,sans-serif; transition:opacity .3s ease}
+  #controls.hidden{opacity:0; pointer-events:none}
+  #controls button{font-family:inherit; font-size:14px; font-weight:600; color:#e7ecf7; cursor:pointer;
+    background:rgba(255,255,255,.06); border:1px solid var(--line2); border-radius:999px; padding:8px 14px}
+  #controls button:hover{background:rgba(255,255,255,.12)}
+  #bar{width:280px; height:6px; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden}
+  #barfill{height:100%; width:0; background:var(--grad)}
+  #tlabel{font-size:12.5px; color:var(--muted); min-width:96px; text-align:center; font-variant-numeric:tabular-nums}
+  .hkey{font-size:12px; color:#6b7896}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+
+    <!-- 1 · ACCROCHE -->
+    <section class="scene alert-none" data-i="0">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="win inbox rise">
+          <div class="win-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="win-title"><span class="brandmark"><span class="bx"></span>Boîte de réception</span></div>
+            <div class="tag-demo">Démonstration</div>
+          </div>
+          <div class="rows" id="rows1">
+            <div class="row hot"><div class="av">CB</div><div class="who"><div class="name">Camille Berthier <span class="unread"></span></div><div class="subj">Demande d'estimation — maison 4 pièces, Aix</div></div><span class="src">SeLoger</span><span class="time">à l'instant</span></div>
+            <div class="row"><div class="av">YL</div><div class="who"><div class="name">Yanis Lefebvre <span class="unread"></span></div><div class="subj">Visite T3 rue des Lices ?</div></div><span class="src">Leboncoin</span><span class="time">9:12</span></div>
+            <div class="row"><div class="av">HV</div><div class="who"><div class="name">Hélène Vasseur <span class="unread"></span></div><div class="subj">Mandat de gestion locative</div></div><span class="src">Contact direct</span><span class="time">8:40</span></div>
+            <div class="row"><div class="av">RM</div><div class="who"><div class="name">Raphaël Morel</div><div class="subj">Re: disponibilité appartement</div></div><span class="src">SeLoger</span><span class="time">hier</span></div>
+            <div class="row"><div class="av">SN</div><div class="who"><div class="name">Sofia Nardone</div><div class="subj">Documents pour le compromis</div></div><span class="src">Contact direct</span><span class="time">hier</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · TENSION -->
+    <section class="scene" data-i="1">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="win compose rise" style="width:1000px">
+          <div class="win-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="win-title">Nouveau message · non lu</div>
+            <div class="tag-demo" style="background:rgba(245,180,81,.12); border-color:rgba(245,180,81,.45); color:#ffd79a">Reçu dimanche 21:47</div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-field"><span class="k">De</span><span class="v">Camille Berthier · SeLoger</span></div>
+            <div class="cp-field"><span class="k">Objet</span><span class="v">Demande d'estimation — maison 4 pièces</span></div>
+            <p class="cp-draft" style="min-height:120px">« Bonjour, je souhaite <span class="accent">faire estimer ma maison</span> avant de la mettre en vente. Êtes-vous disponible cette semaine ? »</p>
+            <div class="hint" style="font-size:18px; margin-top:6px">Un vendeur. Un mandat qui se joue maintenant.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · RÉVÉLATION -->
+    <section class="scene" data-i="2">
+      <div class="dolly wrap" style="text-align:center">
+        <div class="logo rise">Veyz<span class="dot">.</span></div>
+        <h1 class="big rise d2" style="margin:22px auto 0; text-align:center; max-width:22ch; font-size:56px">
+          L'assistant qui gère vos <span class="grad">emails</span>.
+        </h1>
+        <p class="lead rise d3" style="margin:22px auto 0; text-align:center">
+          Il lit, trie, prépare et relance. Vous gardez la main de bout en bout.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4 · TRI & SCORING -->
+    <section class="scene" data-i="3">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="win inbox rise" style="position:relative">
+          <div class="win-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="win-title"><span class="brandmark"><span class="bx"></span>Veyz · tri en cours</span></div>
+            <div class="tag-demo">Démonstration</div>
+          </div>
+          <div class="rows" id="rows4" style="--h:78px">
+            <div class="scan" id="scan4"></div>
+            <div class="row hot r-hot"><div class="av" style="background:#3a1f2b; color:#ffc4cd">CB</div><div class="who"><div class="name">Camille Berthier <span class="badge-hot" id="badge4"><span class="flame"></span>Lead chaud · vendeur</span></div><div class="subj">Demande d'estimation — maison 4 pièces, Aix</div></div><span class="src">SeLoger</span><span class="time">à l'instant</span></div>
+            <div class="row"><div class="av">YL</div><div class="who"><div class="name">Yanis Lefebvre</div><div class="subj">Visite T3 rue des Lices ?</div></div><span class="src">Leboncoin</span><span class="time">9:12</span></div>
+            <div class="row dim"><div class="av">HV</div><div class="who"><div class="name">Hélène Vasseur</div><div class="subj">Mandat de gestion locative</div></div><span class="src">Contact direct</span><span class="time">8:40</span></div>
+            <div class="row dim"><div class="av">RM</div><div class="who"><div class="name">Raphaël Morel</div><div class="subj">Re: disponibilité appartement</div></div><span class="src">SeLoger</span><span class="time">hier</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · RÉPONSE PRÉPARÉE -->
+    <section class="scene" data-i="4">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="win compose rise">
+          <div class="win-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="win-title"><span class="brandmark"><span class="bx"></span>Réponse préparée</span></div>
+            <div class="tag-demo" style="background:rgba(245,180,81,.12);border-color:rgba(245,180,81,.45);color:#ffd79a">Brouillon · à valider</div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-field"><span class="k">À</span><span class="v">Camille Berthier</span></div>
+            <div class="cp-field"><span class="k">Objet</span><span class="v">Votre estimation — maison 4 pièces à Aix</span></div>
+            <p class="cp-draft"><span id="draftText"></span><span class="caret" id="caret"></span></p>
+            <div class="cp-actions">
+              <button class="btn primary"><span class="chk">✓</span> Valider &amp; envoyer</button>
+              <span class="hint">Vous relisez, vous envoyez.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · RELANCE AUTO -->
+    <section class="scene" data-i="5">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="win compose rise" style="width:960px">
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title"><span class="brandmark"><span class="bx"></span>Suivi du contact</span></div></div>
+          <div class="cp-body">
+            <div class="cp-field"><span class="k">Contact</span><span class="v">Yanis Lefebvre · sans réponse</span></div>
+            <div class="relance">
+              <div class="rk"><span class="pulse-dot"></span></div>
+              <div class="rt"><b>Relance programmée · J+2</b><span>Un message de suivi partira automatiquement, si aucune réponse.</span></div>
+            </div>
+            <div class="hint" style="margin-top:22px; font-size:18px">Plus aucune relance oubliée le soir.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · ALERTE -->
+    <section class="scene alert-scene" data-i="6">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="device rise">
+          <div class="win" style="width:840px; height:470px; opacity:.5">
+            <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title">Votre journée</div></div>
+            <div style="padding:34px 30px; color:var(--muted); font-size:20px">Vous êtes en rendez-vous. Veyz veille.</div>
+          </div>
+          <div class="toast">
+            <div class="ic"><span class="flame" style="width:22px;height:22px"></span></div>
+            <div class="tt">
+              <div class="th"><b>Lead chaud</b><span class="tm">maintenant</span></div>
+              <p>Demande d'estimation — Aix. À rappeler en priorité.</p>
+              <div class="app" style="margin-top:8px">Veyz · alerte</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · DASHBOARD -->
+    <section class="scene" data-i="7">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="win dash rise">
+          <div class="win-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="win-title"><span class="brandmark"><span class="bx"></span>Tableau de bord</span></div>
+            <div class="tag-demo">Démonstration</div>
+          </div>
+          <div class="dash-body">
+            <div class="kpis">
+              <div class="kpi"><div class="lab"><span class="kdot" style="background:#6366F1"></span>Leads reçus</div><div class="num c" data-target="14"><span class="kpi-num">0</span></div></div>
+              <div class="kpi"><div class="lab"><span class="kdot" style="background:#22D3EE"></span>Réponses prêtes</div><div class="num c" data-target="9"><span class="kpi-num">0</span></div></div>
+              <div class="kpi"><div class="lab"><span class="kdot" style="background:#34D399"></span>Relances en cours</div><div class="num c" data-target="5"><span class="kpi-num">0</span></div></div>
+              <div class="kpi"><div class="lab"><span class="kdot" style="background:#FB7185"></span>Mandats chauds</div><div class="num hotn" data-target="3"><span class="kpi-num">0</span></div></div>
+            </div>
+            <div class="chart">
+              <div class="ch-h"><b>Activité de la semaine</b><span>demandes traitées · démonstration</span></div>
+              <svg class="line" viewBox="0 0 1180 190" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="gline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+                  <linearGradient id="garea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.28"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+                </defs>
+                <path class="larea" d="M0,150 L60,140 L220,150 L400,110 L560,120 L740,70 L920,84 L1090,40 L1180,52 L1180,190 L0,190 Z"/>
+                <path class="lpath" d="M0,150 L60,140 L220,150 L400,110 L560,120 L740,70 L920,84 L1090,40 L1180,52"/>
+                <circle class="ldot" cx="1090" cy="40" r="6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · CONTRÔLE (curseur) -->
+    <section class="scene" data-i="8">
+      <div class="dolly wrap" style="display:flex; justify-content:center">
+        <div class="win compose rise" style="position:relative; width:1040px">
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title"><span class="brandmark"><span class="bx"></span>Réponse prête</span></div><div class="tag-demo" style="background:rgba(245,180,81,.12);border-color:rgba(245,180,81,.45);color:#ffd79a">À valider</div></div>
+          <div class="cp-body">
+            <div class="cp-field"><span class="k">À</span><span class="v">Camille Berthier</span></div>
+            <p class="cp-draft" style="min-height:130px">Bonjour Camille, merci pour votre message concernant <span class="accent">l'estimation de votre maison</span>. Je vous propose un créneau dès demain pour en discuter de vive voix.</p>
+            <div class="cp-actions">
+              <button class="btn primary btn-validate" style="position:relative; min-width:250px; justify-content:center">
+                <span class="lbl-send"><span class="chk">✓</span> Valider &amp; envoyer</span>
+                <span class="lbl-sent"><span class="chk">✓</span> Envoyé</span>
+              </button>
+            </div>
+          </div>
+          <div class="ripple"></div>
+          <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l6 16 2.5-6.5L19 9 4 2z" fill="#fff" stroke="#0A0E1A" stroke-width="1"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · PLUS-VALUE -->
+    <section class="scene" data-i="9">
+      <div class="dolly wrap">
+        <div class="benefits">
+          <div class="benefit rise d1"><span class="bi"><span class="icoin" style="color:#8b9dff; -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22black%22 d=%22M13 2L4 14h6l-1 8 9-12h-6z%22/></svg>') center/contain no-repeat"></span></span>Répondez <span class="grad">avant vos concurrents</span>.</div>
+          <div class="benefit rise d3"><span class="bi"><span class="icoin" style="color:#8b9dff; -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22black%22 d=%22M12 2a10 10 0 100 20 10 10 0 000-20zm1 10V6h-2v8h6v-2z%22/></svg>') center/contain no-repeat"></span></span>Gagnez <span class="grad">des heures</span> chaque semaine.</div>
+          <div class="benefit rise d5"><span class="bi"><span class="icoin" style="color:#8b9dff; -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22black%22 d=%22M9 16.2l-3.5-3.5L4 14.2 9 19l11-11-1.5-1.5z%22/></svg>') center/contain no-repeat"></span></span>Ne ratez plus <span class="grad">un mandat</span>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · ÉLARGISSEMENT -->
+    <section class="scene" data-i="10">
+      <div class="dolly wrap" style="text-align:center">
+        <h1 class="big rise" style="margin:0 auto; text-align:center; max-width:26ch; font-size:56px">Et ce n'est <span class="grad">qu'un début</span>.</h1>
+        <p class="lead rise d2" style="margin:22px auto 0; text-align:center">On automatise sur-mesure vos tâches chronophages.</p>
+        <div class="tags rise d3" style="margin:30px auto 0; justify-content:center">
+          <span class="chip">Suivi des mandats</span>
+          <span class="chip">Comptes-rendus</span>
+          <span class="chip">Rapprochement acheteurs / biens</span>
+          <span class="chip">Relances</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · CTA -->
+    <section class="scene" data-i="11">
+      <div class="dolly wrap" style="text-align:center">
+        <div class="logo rise" style="font-size:120px">Veyz<span class="dot">.</span></div>
+        <div class="rise d2" style="margin-top:26px"><span class="cta-btn">Audit gratuit, sans engagement</span></div>
+        <div class="contact rise d3">veyz.fr <span class="sep">·</span> 07 61 44 38 13</div>
+      </div>
+    </section>
+
+    <!-- Caption + habillage -->
+    <div class="caption-bar"><div class="caption" id="caption"></div></div>
+    <div class="vignette"></div>
+  </div>
+</div>
+
+<div id="controls">
+  <button id="playpause">⏸ Pause</button>
+  <button id="replay">↻ Rejouer</button>
+  <div id="bar"><div id="barfill"></div></div>
+  <span id="tlabel">0.0 / 0.0 s</span>
+  <button id="hide" title="Masquer l'interface (touche H)">Masquer</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Timeline : scènes + durées (exposé pour la voix off) ---------- */
+  var SCENES = [
+    { n:"1 · Accroche",        dur:2800, cap:"Vos meilleurs mandats attendent dans votre boîte mail." },
+    { n:"2 · Tension",         dur:2600, cap:"Le premier qui répond décroche le mandat." },
+    { n:"3 · Révélation",      dur:3000, cap:"Veyz — l'assistant qui gère vos emails.", capHTML:"<b>Veyz</b> — l'assistant qui gère vos emails." },
+    { n:"4 · Tri & scoring",   dur:3600, cap:"Il trie vos demandes et repère les vendeurs sérieux." },
+    { n:"5 · Réponse préparée",dur:4000, cap:"Une réponse personnalisée, prête pour chaque contact." },
+    { n:"6 · Relance auto",    dur:2800, cap:"Et il relance ceux qui n'ont pas répondu." },
+    { n:"7 · Alerte",          dur:2800, cap:"Vous êtes alerté au bon moment." },
+    { n:"8 · Tableau de bord", dur:3400, cap:"Tout votre suivi en un coup d'œil." },
+    { n:"9 · Contrôle",        dur:3200, cap:"Vous validez. Rien ne part sans vous." },
+    { n:"10 · Plus-value",     dur:3400, cap:"Répondez avant vos concurrents. Gagnez des heures. Ne ratez plus un mandat." },
+    { n:"11 · Élargissement",  dur:3000, cap:"Et ce n'est qu'un début. On automatise sur-mesure vos tâches chronophages." },
+    { n:"12 · CTA",            dur:4000, cap:"Audit gratuit, sans engagement. veyz.fr · 07 61 44 38 13" }
+  ];
+  var starts = [], TOTAL = 0;
+  for (var i=0;i<SCENES.length;i++){ starts[i]=TOTAL; TOTAL+=SCENES[i].dur; }
+  window.VEYZ_TIMELINE = { totalMs: TOTAL, scenes: SCENES.map(function(s,idx){ return { index:idx+1, name:s.n, startMs:starts[idx], durationMs:s.dur, caption:s.cap }; }) };
+
+  /* ---------- Éléments ---------- */
+  var stage = document.getElementById("stage");
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+  var captionEl = document.getElementById("caption");
+  var barfill = document.getElementById("barfill");
+  var tlabel = document.getElementById("tlabel");
+  var draftText = document.getElementById("draftText");
+  var caret = document.getElementById("caret");
+  var badge4 = document.getElementById("badge4");
+  var scan4 = document.getElementById("scan4");
+  var sortchip = document.getElementById("sortchip");
+  var rows4 = document.getElementById("rows4");
+  var kpiNums = Array.prototype.slice.call(document.querySelectorAll("#stage .kpi .num"));
+  var controls = document.getElementById("controls");
+
+  var DRAFT = "Bonjour Camille, merci pour votre demande d'estimation. Je peux passer voir votre maison dès demain 11h ou jeudi 14h. Confirmez-moi le créneau qui vous convient.";
+
+  /* ---------- Horloge (play / pause / seek) ---------- */
+  var startPerf = performance.now();
+  var pausedAccum = 0, pausePerf = null, playing = true, forced = null, curScene = -1, raf = null;
+
+  function nowT(){
+    if (forced !== null) return forced;
+    var base = performance.now() - startPerf - pausedAccum;
+    return ((base % TOTAL) + TOTAL) % TOTAL;
+  }
+  function sceneAt(t){ var idx=0; for (var k=0;k<SCENES.length;k++){ if (t >= starts[k]) idx=k; } return idx; }
+
+  function setScene(idx){
+    for (var s=0;s<scenes.length;s++){ scenes[s].classList.toggle("on", parseInt(scenes[s].dataset.i,10)===idx); }
+    var sc = SCENES[idx];
+    captionEl.innerHTML = sc.capHTML ? sc.capHTML : escapeHtml(sc.cap);
+    if (sc.capHTML) captionEl.querySelectorAll("b").forEach(function(b){ b.className="grad"; });
+    captionEl.classList.remove("flip"); void captionEl.offsetWidth; captionEl.classList.add("flip");
+    // reset des effets JS spécifiques
+    if (idx!==4){ if(draftText) draftText.textContent=""; if(caret) caret.style.display="none"; }
+    if (idx===4 && caret) caret.style.display="inline-block";
+    if (idx!==7){ kpiNums.forEach(function(el){ var n=el.querySelector(".kpi-num"); if(n) n.textContent="0"; }); }
+  }
+
+  function perScene(idx, lp){
+    if (idx===4 && draftText){
+      var shown = Math.min(DRAFT.length, Math.floor((lp/0.72) * DRAFT.length));
+      if (shown < 0) shown = 0;
+      draftText.textContent = DRAFT.slice(0, shown);
+      if (caret) caret.style.display = (lp < 0.75) ? "inline-block" : "none";
+    }
+    if (idx===7){
+      var p = Math.min(1, lp/0.65);
+      kpiNums.forEach(function(el){
+        var target = parseInt(el.getAttribute("data-target"),10)||0;
+        var n = el.querySelector(".kpi-num");
+        if (n) n.textContent = String(Math.round(p*target));
+      });
+    }
+  }
+
+  function render(t){
+    var idx = sceneAt(t);
+    if (idx !== curScene){ curScene = idx; setScene(idx); }
+    var lp = (t - starts[idx]) / SCENES[idx].dur;
+    perScene(idx, lp);
+    barfill.style.width = (t/TOTAL*100) + "%";
+    tlabel.textContent = (t/1000).toFixed(1) + " / " + (TOTAL/1000).toFixed(1) + " s";
+  }
+
+  function loop(){ render(nowT()); if (playing && forced===null) raf = requestAnimationFrame(loop); }
+
+  /* ---------- Contrôles ---------- */
+  var pp = document.getElementById("playpause");
+  function play(){ if(forced!==null){ startPerf = performance.now() - forced; pausedAccum=0; forced=null; } if(!playing){ if(pausePerf!==null){ pausedAccum += performance.now()-pausePerf; pausePerf=null; } } playing=true; pp.textContent="⏸ Pause"; if(!raf) loop(); }
+  function pause(){ playing=false; pausePerf=performance.now(); pp.textContent="▶ Lecture"; if(raf){ cancelAnimationFrame(raf); raf=null; } }
+  pp.addEventListener("click", function(){ playing ? pause() : play(); });
+  document.getElementById("replay").addEventListener("click", function(){ startPerf=performance.now(); pausedAccum=0; pausePerf=null; forced=null; curScene=-1; playing=true; pp.textContent="⏸ Pause"; if(!raf) loop(); });
+  document.getElementById("hide").addEventListener("click", function(){ controls.classList.add("hidden"); });
+  document.addEventListener("keydown", function(e){
+    if (e.key==="h"||e.key==="H") controls.classList.toggle("hidden");
+    else if (e.key===" "){ e.preventDefault(); playing?pause():play(); }
+  });
+
+  /* ---------- Mise à l'échelle ---------- */
+  function fit(){ var s = Math.min(window.innerWidth/1920, window.innerHeight/1080); stage.style.setProperty("--scale", s); }
+  window.addEventListener("resize", fit); fit();
+
+  /* ---------- Seek par URL (?t=secondes&paused=1) pour tests / calage ---------- */
+  var params = new URLSearchParams(location.search);
+  if (params.has("t")){
+    var ts = parseFloat(params.get("t"))*1000; if(isNaN(ts)) ts=0; ts=Math.max(0, Math.min(TOTAL-1, ts));
+    forced = ts; render(ts);
+    if (params.get("paused")==="1"){ playing=false; pausePerf=performance.now(); pp.textContent="▶ Lecture"; }
+    else { play(); }
+  } else { loop(); }
+
+  function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+})();
+</script>
+</body>
+</html>
