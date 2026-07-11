@@ -2,9 +2,9 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import Logo from "./Logo";
 
-const EXEMPLES = [
-  { label: "Assistant email", href: "/exemples/assistant-email" },
-  { label: "Tous les exemples", href: "/exemples" },
+const EXEMPLE = [
+  { label: "L'assistant email", href: "/exemples/assistant-email" },
+  { label: "Démo interactive", href: "/exemples/assistant-email#demo" },
 ];
 
 export default function Footer() {
@@ -43,9 +43,9 @@ export default function Footer() {
 
           <nav className="flex flex-col gap-3 text-sm">
             <span className="text-xs uppercase tracking-wider text-slate-600">
-              Exemples
+              Exemple
             </span>
-            {EXEMPLES.map((item) => (
+            {EXEMPLE.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

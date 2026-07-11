@@ -8,9 +8,6 @@ import {
   CloudCheck,
   Student,
   EnvelopeSimple,
-  Phone,
-  ArrowsClockwise,
-  Megaphone,
 } from "@phosphor-icons/react/dist/ssr";
 
 export type MethodStep = {
@@ -78,41 +75,21 @@ export const METHOD: MethodStep[] = [
 ];
 
 export type Example = {
-  slug: string | null; // page dédiée si présent
+  slug: string; // page dédiée
   icon: Icon;
   title: string;
   benefit: string;
   body: string;
 };
 
-// Exemples d'automatisations. Liste NON exhaustive, présentée comme telle.
-export const EXAMPLES: Example[] = [
-  {
-    slug: "assistant-email",
-    icon: EnvelopeSimple,
-    title: "Assistant email",
-    benefit: "Répondez à vos leads avant vos concurrents.",
-    body: "Vos demandes (estimation, visite, achat) sont triées, priorisées et une réponse est préparée pour vous. Vous validez, vous envoyez. Rien ne part sans vous.",
-  },
-  {
-    slug: null,
-    icon: Phone,
-    title: "Standard téléphonique à voix humaine",
-    benefit: "Ne manquez plus un appel, même en visite.",
-    body: "Un accueil téléphonique qui répond à votre place, prend le message, qualifie la demande et vous transmet l'essentiel — d'une voix naturelle.",
-  },
-  {
-    slug: null,
-    icon: ArrowsClockwise,
-    title: "Relances & suivi",
-    benefit: "Aucun prospect ne se refroidit dans un coin.",
-    body: "Les contacts sans réponse sont relancés au bon moment, automatiquement, et vous gardez une vue claire de qui attend quoi.",
-  },
-  {
-    slug: null,
-    icon: Megaphone,
-    title: "Contenu & annonces",
-    benefit: "Publiez plus vite, sans y passer vos soirées.",
-    body: "Descriptions d'annonces, posts et messages types préparés à partir de vos infos, prêts à relire — dans votre ton.",
-  },
-];
+// UN SEUL exemple est réellement présenté et détaillé : l'assistant email.
+// C'est une illustration de ce que Veyz sait construire, pas la limite de son
+// offre. Les autres automatisations possibles restent ouvertes et se décident
+// après l'audit — voir la phrase de cadrage sur l'accueil et la page exemple.
+export const ASSISTANT_EMAIL: Example = {
+  slug: "assistant-email",
+  icon: EnvelopeSimple,
+  title: "Assistant email",
+  benefit: "Répondez à vos leads avant vos concurrents.",
+  body: "Vos demandes (estimation, visite, achat) sont triées, priorisées et une réponse est préparée pour vous. Vous validez, vous envoyez. Rien ne part sans vous.",
+};

@@ -7,7 +7,9 @@ import Reveal from "./Reveal";
 // Lazy-mount : le dashboard (lourd, interactif) n'est monté que lorsque la
 // section approche du viewport. Chunk séparé via next/dynamic (ssr: false),
 // montage déclenché par IntersectionObserver. Hauteur réservée -> pas de CLS.
-const DemoDashboard = dynamic(() => import("./DemoDashboard"), { ssr: false });
+const ExampleDashboard = dynamic(() => import("./ExampleDashboard"), {
+  ssr: false,
+});
 
 export default function DemoSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,18 +40,19 @@ export default function DemoSection() {
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <Reveal>
           <h2 className="max-w-[22ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Voyez Veyz en action.
+            Le tableau de bord, à explorer.
           </h2>
           <p className="mt-5 max-w-[56ch] text-lg text-slate-400">
-            Le tableau de bord, en vrai. Naviguez entre les onglets, filtrez,
-            cherchez, ouvrez un lead. Les leads arrivent en direct pendant que
-            vous explorez.
+            Voici le tableau de bord de l&apos;assistant email. Cliquez les
+            onglets — Vue d&apos;ensemble, Contacts, Brouillons, Biens, Réglages
+            — filtrez, cherchez, réglez le ton des réponses. C&apos;est une démo,
+            à vous de jouer.
           </p>
         </Reveal>
 
         <div ref={ref} className="mt-12">
           {mounted ? (
-            <DemoDashboard />
+            <ExampleDashboard />
           ) : (
             <div
               aria-hidden
