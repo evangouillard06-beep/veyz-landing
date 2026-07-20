@@ -1,20 +1,10 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
 import MobileCta from "./MobileCta";
 
-// Châssis des pages "site" : header + footer + CTA mobile.
-// Exception : l'accueil ("/") est un splash plein écran autonome, avec sa
-// propre navbar — on masque donc le châssis partagé sur cette route.
+// Châssis partagé des pages "site" : header + footer + CTA mobile.
+// Toutes les routes du groupe (accueil comprise) portent le même châssis.
 export default function SiteFrame({ children }: { children: React.ReactNode }) {
-  const bare = usePathname() === "/";
-
-  if (bare) {
-    return <main>{children}</main>;
-  }
-
   return (
     <>
       <Header />

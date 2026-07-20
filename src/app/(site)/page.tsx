@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import VideoHero from "@/components/home/VideoHero";
+import HomeHero from "@/components/home/HomeHero";
+import ProblemBrief from "@/components/home/ProblemBrief";
+import MethodPreview from "@/components/home/MethodPreview";
+import ExamplesPreview from "@/components/home/ExamplesPreview";
+import Reassurance from "@/components/site/Reassurance";
+import CtaBand from "@/components/site/CtaBand";
 
 export const metadata: Metadata = {
   title: "Agence IA sur-mesure pour agence immobilière — Alès, Gard | Veyz",
@@ -14,8 +19,18 @@ export const metadata: Metadata = {
   },
 };
 
-// Accueil = splash plein écran unique (voir VideoHero). Les sections marketing
-// détaillées vivent sur les pages dédiées (méthode, exemples, à propos, contact).
+// Accueil = enchaînement de sections marketing (hero + problème + méthode +
+// exemple + réassurance + CTA). Le châssis partagé (Header/Footer) est fourni
+// par le layout du groupe (site).
 export default function HomePage() {
-  return <VideoHero />;
+  return (
+    <>
+      <HomeHero />
+      <ProblemBrief />
+      <MethodPreview />
+      <ExamplesPreview />
+      <Reassurance />
+      <CtaBand />
+    </>
+  );
 }
