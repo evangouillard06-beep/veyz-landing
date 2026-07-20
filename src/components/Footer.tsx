@@ -3,8 +3,8 @@ import { siteConfig } from "@/lib/config";
 import Logo from "./Logo";
 
 const EXEMPLE = [
-  { label: "L'assistant email", href: "/exemples/assistant-email" },
-  { label: "Démo interactive", href: "/exemples/assistant-email#demo" },
+  { label: "L'assistant email", href: "/" },
+  { label: "Démo interactive", href: "/#demo" },
 ];
 
 export default function Footer() {

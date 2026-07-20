@@ -53,7 +53,7 @@ export const siteConfig = {
   // Navigation principale (vraies pages, pensées SEO).
   nav: [
     { label: "Méthode", href: "/methode" },
-    { label: "Assistant email", href: "/exemples/assistant-email" },
+    { label: "Assistant email", href: "/#demo" },
     { label: "À propos", href: "/a-propos" },
     { label: "Contact", href: "/contact" },
   ],
