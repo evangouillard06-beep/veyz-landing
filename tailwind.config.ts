@@ -4,6 +4,7 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      colors: {
         // THÈME CLAIR — échelle "ink" conservée pour compat mais remappée
         // sur des fonds clairs (ink-950 = fond de page le plus clair).
         ink: {
