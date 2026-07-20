@@ -26,10 +26,10 @@ const POINTS = [
 
 export default function Reassurance() {
   return (
-    <section className="relative border-y border-white/10 bg-ink-950/60 py-24 sm:py-32">
+    <section className="relative border-y border-black/10 bg-ink-950/60 py-24 sm:py-32">
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <Reveal>
-          <h2 className="max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+          <h2 className="max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">
             Automatiser, sans perdre le contrôle.
           </h2>
         </Reveal>
@@ -37,11 +37,11 @@ export default function Reassurance() {
           {POINTS.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
               <div className="h-full">
-                <span className="grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-ink-800">
+                <span className="grid h-12 w-12 place-items-center rounded-xl border border-black/10 bg-ink-800">
                   <p.icon weight="fill" className="h-6 w-6 text-accent-soft" aria-hidden />
                 </span>
-                <h3 className="mt-5 text-lg font-medium text-white">{p.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-400">
+                <h3 className="mt-5 text-lg font-medium text-text">{p.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-500">
                   {p.body}
                 </p>
               </div>

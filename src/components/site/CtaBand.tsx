@@ -24,15 +24,15 @@ export default function CtaBand({
               className="absolute inset-0 bg-grid opacity-30 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
             />
             <div className="relative mx-auto max-w-2xl">
-              <h2 className="text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+              <h2 className="text-balance text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">
                 {title}
               </h2>
-              <p className="mx-auto mt-5 max-w-[52ch] text-lg text-slate-300">
+              <p className="mx-auto mt-5 max-w-[52ch] text-lg text-slate-600">
                 {body}
               </p>
               <div className="mt-9 flex flex-col items-center gap-4">
                 <CtaButton size="lg" />
-                <span className="inline-flex items-center gap-2 text-sm text-slate-400">
+                <span className="inline-flex items-center gap-2 text-sm text-slate-500">
                   <SealCheck
                     weight="fill"
                     className="h-4 w-4 shrink-0 text-accent-soft"

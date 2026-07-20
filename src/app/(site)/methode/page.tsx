@@ -37,10 +37,10 @@ export default function MethodePage() {
           <div className="flex flex-col gap-6">
             {METHOD.map((step, i) => (
               <Reveal key={step.n} delay={i * 0.04}>
-                <article className="grid grid-cols-1 gap-8 rounded-3xl border border-white/10 bg-ink-900/50 p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+                <article className="grid grid-cols-1 gap-8 rounded-3xl border border-black/10 bg-ink-900/50 p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
                   <div>
                     <div className="flex items-center gap-4">
-                      <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-ink-800">
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl border border-black/10 bg-ink-800">
                         <step.icon
                           weight="fill"
                           className="h-7 w-7 text-accent-soft"
@@ -51,10 +51,10 @@ export default function MethodePage() {
                         {step.n}
                       </span>
                     </div>
-                    <h2 className="mt-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    <h2 className="mt-6 text-2xl font-semibold tracking-tight text-text sm:text-3xl">
                       {step.title}
                     </h2>
-                    <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-slate-400">
+                    <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-slate-500">
                       {step.short}
                     </p>
                   </div>
@@ -69,7 +69,7 @@ export default function MethodePage() {
                             aria-hidden
                           />
                         </span>
-                        <span className="text-[15px] leading-relaxed text-slate-300">
+                        <span className="text-[15px] leading-relaxed text-slate-600">
                           {d}
                         </span>
                       </li>

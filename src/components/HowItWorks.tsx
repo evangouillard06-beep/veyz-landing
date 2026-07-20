@@ -28,7 +28,7 @@ export default function HowItWorks() {
     <section id="etapes" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <Reveal>
-          <h2 className="max-w-[20ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="max-w-[20ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl lg:text-5xl">
             Trois étapes. Vous gardez la main de bout en bout.
           </h2>
         </Reveal>
@@ -37,23 +37,23 @@ export default function HowItWorks() {
           {/* Ligne de liaison (desktop) */}
           <div
             aria-hidden
-            className="absolute left-0 right-0 top-7 hidden h-px bg-white/10 lg:block"
+            className="absolute left-0 right-0 top-7 hidden h-px bg-black/10 lg:block"
           />
           <ol className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-8">
             {STEPS.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.12}>
                 <li className="relative">
-                  <div className="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-ink-800">
+                  <div className="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border border-black/10 bg-ink-800">
                     <step.icon
                       weight="fill"
                       className="h-6 w-6 text-accent-soft"
                       aria-hidden
                     />
                   </div>
-                  <h3 className="mt-6 text-xl font-medium text-white">
+                  <h3 className="mt-6 text-xl font-medium text-text">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 max-w-[40ch] text-[15px] leading-relaxed text-slate-400">
+                  <p className="mt-2.5 max-w-[40ch] text-[15px] leading-relaxed text-slate-500">
                     {step.body}
                   </p>
                 </li>

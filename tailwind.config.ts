@@ -4,38 +4,38 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: {
-        // Fonds sombres (échelle "ink" conservée pour compat, remappée sur la palette officielle)
+        // THÈME CLAIR — échelle "ink" conservée pour compat mais remappée
+        // sur des fonds clairs (ink-950 = fond de page le plus clair).
         ink: {
-          950: "#0A0E1A", // fond principal
-          900: "#0E1730", // fond secondaire
-          850: "#101A33",
-          800: "#131C36", // surface / carte
-          700: "#1E293B", // bordure visible
+          950: "#F6F7FB", // fond principal (clair)
+          900: "#EEF1F8", // fond secondaire
+          850: "#F1F3FA",
+          800: "#FFFFFF", // surface / carte
+          700: "#DFE3EE", // bordure visible
         },
         // Alias sémantiques de fond
         bg: {
-          DEFAULT: "#0A0E1A",
-          soft: "#0E1730",
+          DEFAULT: "#F6F7FB",
+          soft: "#EEF1F8",
         },
-        surface: "#131C36",
-        // Accent de marque : indigo + cyan (dégradé signature #6366F1 → #22D3EE)
+        surface: "#FFFFFF",
+        // Accent de marque éclairci : périwinkle + cyan (dégradé #8C93F7 → #74E2F2)
         accent: {
-          DEFAULT: "#6366F1", // indigo
-          soft: "#A5B4FC", // indigo clair (texte/icônes sur fond sombre, contraste AA)
+          DEFAULT: "#8C93F7", // périwinkle (décoration, dégradés)
+          soft: "#5C63DF", // accent LISIBLE sur clair (texte/icônes, contraste AA)
           deep: "#4F46E5",
         },
         accent2: {
-          DEFAULT: "#22D3EE", // cyan
-          soft: "#67E8F9",
+          DEFAULT: "#74E2F2", // cyan clair
+          soft: "#38BEDC",
         },
-        // Texte
+        // Texte (graphite sur clair)
         text: {
-          DEFAULT: "#F8FAFC",
-          muted: "#94A3B8",
-          faint: "#64748B",
+          DEFAULT: "#0F172A",
+          muted: "#5B6478",
+          faint: "#94A3B8",
         },
-        line: "#1E293B", // bordure visible
+        line: "#DFE3EE", // bordure visible
         // Sémantique (à doser, jamais comme couleur de marque)
         success: {
           DEFAULT: "#10B981", // succès / disponible / envoyé

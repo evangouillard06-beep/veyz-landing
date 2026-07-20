@@ -16,17 +16,17 @@ export default function HomeHero() {
 
       <div className="relative z-10 mx-auto w-full max-w-shell px-4 sm:px-6">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+          <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
             <MapPin weight="fill" className="h-3.5 w-3.5" />
             Automatisation sur-mesure · Agences immobilières · {siteConfig.area.city}, {siteConfig.area.department}
           </span>
 
-          <h1 className="mt-6 text-balance text-[clamp(2.1rem,7vw,3.9rem)] font-semibold leading-[1.05] tracking-tight text-white">
+          <h1 className="mt-6 text-balance text-[clamp(2.1rem,7vw,3.9rem)] font-semibold leading-[1.05] tracking-tight text-text">
             Rendez à vos agents le temps que{" "}
             <span className="text-accent-soft">l&apos;administratif leur vole.</span>
           </h1>
 
-          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-400">
+          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-500">
             Veyz conçoit, pour votre agence, des outils qui prennent en charge
             vos tâches répétitives : répondre aux demandes, relancer les
             prospects, préparer vos annonces. On les crée sur-mesure, on les

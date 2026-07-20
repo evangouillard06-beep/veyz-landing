@@ -16,10 +16,10 @@ export default function ExamplesPreview() {
           <span className="text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
             Un exemple concret
           </span>
-          <h2 className="mt-4 max-w-[26ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 max-w-[26ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl lg:text-5xl">
             Voici l&apos;un des outils qu&apos;on crée pour une agence.
           </h2>
-          <p className="mt-5 max-w-[62ch] text-lg text-slate-400">
+          <p className="mt-5 max-w-[62ch] text-lg text-slate-500">
             Pour rendre les choses concrètes, prenons un cas parlant :
             l&apos;assistant email. Il vous est présenté en détail, avec son
             tableau de bord à explorer. Ce n&apos;est qu&apos;un exemple — votre
@@ -28,29 +28,29 @@ export default function ExamplesPreview() {
         </Reveal>
 
         <Reveal>
-          <div className="mt-12 overflow-hidden rounded-3xl border border-white/10 bg-ink-900/50">
+          <div className="mt-12 overflow-hidden rounded-3xl border border-black/10 bg-ink-900/50">
             <div className="grid grid-cols-1 gap-8 p-7 sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
               <div>
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-ink-800">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-black/10 bg-ink-800">
                   <ex.icon
                     weight="fill"
                     className="h-7 w-7 text-accent-soft"
                     aria-hidden
                   />
                 </span>
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-white">
+                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-text">
                   {ex.title}
                 </h3>
                 <p className="mt-2 text-[15px] font-medium text-accent-soft">
                   {ex.benefit}
                 </p>
-                <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-slate-400">
+                <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-slate-500">
                   {ex.body}
                 </p>
 
                 <Link
                   href={`/exemples/${ex.slug}`}
-                  className="group mt-7 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-[15px] font-semibold text-ink-950 transition-[filter] hover:brightness-110"
+                  className="group mt-7 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-[15px] font-semibold text-[#14204a] transition-[filter] hover:brightness-110"
                 >
                   Découvrir l&apos;assistant email
                   <ArrowRight
@@ -62,16 +62,16 @@ export default function ExamplesPreview() {
 
               {/* Rappel de cadrage : un exemple, pas la limite de l'offre */}
               <div className="rounded-2xl border border-accent/20 bg-accent/[0.05] p-6 sm:p-7">
-                <p className="text-lg font-medium leading-snug text-white">
+                <p className="text-lg font-medium leading-snug text-text">
                   L&apos;assistant email n&apos;est qu&apos;un exemple.
                 </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
                   Chaque agence a ses propres tâches chronophages — relances,
                   annonces, appels, saisie… On conçoit l&apos;outil sur-mesure
                   qui répond au besoin réel, identifié pendant l&apos;audit. La
                   liste des possibles reste ouverte.
                 </p>
-                <p className="mt-5 inline-flex items-center gap-2 text-sm text-slate-400">
+                <p className="mt-5 inline-flex items-center gap-2 text-sm text-slate-500">
                   <ShieldCheck
                     weight="fill"
                     className="h-4 w-4 shrink-0 text-accent-soft"

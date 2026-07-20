@@ -24,10 +24,10 @@ export default function Problem() {
     <section id="probleme" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <Reveal>
-          <h2 className="max-w-[22ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="max-w-[22ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl lg:text-5xl">
             Vos meilleurs mandats partent pendant que vous travaillez.
           </h2>
-          <p className="mt-5 max-w-[62ch] text-lg text-slate-400">
+          <p className="mt-5 max-w-[62ch] text-lg text-slate-500">
             Un vendeur vous écrit le dimanche soir. Vous répondez le mardi.
             Entre-temps, il a confié son bien au confrère. Entre les portails,
             les relances oubliées et la paperasse, vos contacts les plus chauds
@@ -35,7 +35,7 @@ export default function Problem() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/5 md:grid-cols-3">
           {PAINS.map((pain, i) => (
             <Reveal key={pain.title} delay={i * 0.08}>
               <div className="h-full bg-ink-950 p-7 lg:p-9">
@@ -44,10 +44,10 @@ export default function Problem() {
                   className="h-8 w-8 text-accent-soft"
                   aria-hidden
                 />
-                <h3 className="mt-5 text-lg font-medium text-white">
+                <h3 className="mt-5 text-lg font-medium text-text">
                   {pain.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-400">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-500">
                   {pain.body}
                 </p>
               </div>

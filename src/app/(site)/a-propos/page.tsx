@@ -63,7 +63,7 @@ export default function AProposPage() {
       <section className="relative py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Reveal>
-            <div className="space-y-6 text-lg leading-relaxed text-slate-300">
+            <div className="space-y-6 text-lg leading-relaxed text-slate-600">
               <p>
                 Veyz est jeune, et c&apos;est assumé. Le projet part d&apos;une
                 conviction : aujourd&apos;hui, une grande partie des tâches qui
@@ -89,7 +89,7 @@ export default function AProposPage() {
                 L&apos;audit est gratuit précisément pour ça : commencer par
                 être utile, sans rien vous demander.
               </p>
-              <p className="text-slate-400">
+              <p className="text-slate-500">
                 Ancré à {siteConfig.area.city} et dans le{" "}
                 {siteConfig.area.department}, Veyz s&apos;adresse en priorité aux
                 agences d&apos;Occitanie qui veulent alléger leur quotidien sans
@@ -100,10 +100,10 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <section className="relative border-t border-white/10 py-16 sm:py-20">
+      <section className="relative border-t border-black/10 py-16 sm:py-20">
         <div className="mx-auto max-w-shell px-4 sm:px-6">
           <Reveal>
-            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-text sm:text-3xl">
               Ce qui guide le travail
             </h2>
           </Reveal>
@@ -111,7 +111,7 @@ export default function AProposPage() {
             {VALUES.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.06}>
                 <div className="flex gap-5">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-ink-800">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-black/10 bg-ink-800">
                     <v.icon
                       weight="fill"
                       className="h-6 w-6 text-accent-soft"
@@ -119,8 +119,8 @@ export default function AProposPage() {
                     />
                   </span>
                   <div>
-                    <h3 className="text-lg font-medium text-white">{v.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-slate-400">
+                    <h3 className="text-lg font-medium text-text">{v.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-slate-500">
                       {v.body}
                     </p>
                   </div>

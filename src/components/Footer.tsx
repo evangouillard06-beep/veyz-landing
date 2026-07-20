@@ -11,7 +11,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-ink-950">
+    <footer className="border-t border-black/10 bg-ink-950">
       <div className="mx-auto max-w-shell px-4 py-14 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
@@ -34,7 +34,7 @@ export default function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-500 transition-colors hover:text-text"
               >
                 {item.label}
               </Link>
@@ -49,7 +49,7 @@ export default function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-500 transition-colors hover:text-text"
               >
                 {item.label}
               </Link>
@@ -62,7 +62,7 @@ export default function Footer() {
             </span>
             <Link
               href={siteConfig.ctaHref}
-              className="text-slate-300 transition-colors hover:text-accent-soft"
+              className="text-slate-600 transition-colors hover:text-accent-soft"
             >
               {siteConfig.ctaLabel}
             </Link>
@@ -72,20 +72,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/5 pt-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-black/5 pt-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {siteConfig.name}. Tous droits réservés.
           </p>
           <div className="flex gap-6">
             <Link
               href="/contact"
-              className="transition-colors hover:text-slate-300"
+              className="transition-colors hover:text-slate-600"
             >
               Contact
             </Link>
             <Link
               href="/a-propos"
-              className="transition-colors hover:text-slate-300"
+              className="transition-colors hover:text-slate-600"
             >
               À propos
             </Link>

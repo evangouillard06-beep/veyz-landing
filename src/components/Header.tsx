@@ -45,8 +45,8 @@ export default function Header() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`text-sm transition-colors hover:text-white ${
-                isActive(item.href) ? "text-white" : "text-slate-400"
+              className={`text-sm transition-colors hover:text-text ${
+                isActive(item.href) ? "text-text" : "text-slate-500"
               }`}
             >
               {item.label}
@@ -63,7 +63,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white transition-transform active:scale-95 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-black/10 text-text transition-transform active:scale-95 lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
           </button>
@@ -71,7 +71,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`mx-3 mt-2 origin-top overflow-hidden rounded-2xl border border-white/10 bg-ink-950/95 p-4 backdrop-blur-xl transition-all duration-200 lg:hidden ${
+        className={`mx-3 mt-2 origin-top overflow-hidden rounded-2xl border border-black/10 bg-ink-950/95 p-4 backdrop-blur-xl transition-all duration-200 lg:hidden ${
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0"
@@ -85,8 +85,8 @@ export default function Header() {
               href={item.href}
               onClick={() => setOpen(false)}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`border-b border-white/5 py-3 last:border-0 ${
-                isActive(item.href) ? "text-white" : "text-slate-300"
+              className={`border-b border-black/5 py-3 last:border-0 ${
+                isActive(item.href) ? "text-text" : "text-slate-600"
               }`}
             >
               {item.label}

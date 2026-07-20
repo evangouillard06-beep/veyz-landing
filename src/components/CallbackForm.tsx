@@ -23,7 +23,7 @@ const EMPTY: Fields = {
 };
 
 const fieldClass =
-  "w-full rounded-xl border border-white/10 bg-ink-950/80 px-4 py-3 text-[15px] text-white placeholder:text-slate-600 outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/30";
+  "w-full rounded-xl border border-black/10 bg-ink-950/80 px-4 py-3 text-[15px] text-text placeholder:text-slate-600 outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/30";
 
 export default function CallbackForm() {
   const [fields, setFields] = useState<Fields>(EMPTY);
@@ -100,10 +100,10 @@ export default function CallbackForm() {
         <span className="grid h-14 w-14 animate-pop-in place-items-center rounded-full bg-success/15">
           <CheckCircle weight="fill" className="h-8 w-8 text-success-soft" />
         </span>
-        <p className="mt-5 text-lg font-medium text-white">
+        <p className="mt-5 text-lg font-medium text-text">
           Merci, votre demande d&apos;audit est bien arrivée.
         </p>
-        <p className="mt-2 max-w-[34ch] text-sm text-slate-400">
+        <p className="mt-2 max-w-[34ch] text-sm text-slate-500">
           On revient vers vous très rapidement pour convenir d&apos;un créneau.
         </p>
       </div>
@@ -168,7 +168,7 @@ export default function CallbackForm() {
       </div>
 
       <div className="mt-4 flex flex-col gap-2">
-        <label htmlFor="message" className="text-sm font-medium text-slate-300">
+        <label htmlFor="message" className="text-sm font-medium text-slate-600">
           Message <span className="text-slate-600">(optionnel)</span>
         </label>
         <textarea
@@ -197,7 +197,7 @@ export default function CallbackForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-ink-950 transition-[filter] hover:brightness-110 disabled:opacity-70"
+        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-[#14204a] transition-[filter] hover:brightness-110 disabled:opacity-70"
       >
         {status === "loading" ? (
           <>
@@ -241,7 +241,7 @@ function Field({
 }: FieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-slate-300">
+      <label htmlFor={id} className="text-sm font-medium text-slate-600">
         {label}{" "}
         {required && <span className="text-accent-soft">*</span>}
         {optional && <span className="text-slate-600">(optionnel)</span>}

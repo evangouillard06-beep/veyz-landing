@@ -44,8 +44,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0E1A",
-  colorScheme: "dark",
+  themeColor: "#F6F7FB",
+  colorScheme: "light",
 };
 
 // JSON-LD : studio/agence de services (ProfessionalService, sous-type de

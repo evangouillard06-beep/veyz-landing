@@ -15,7 +15,7 @@ export default function Features() {
           <span className="text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
             Ce que fait Veyz
           </span>
-          <h2 className="mt-4 max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl lg:text-5xl">
             L&apos;assistant email qui répond à vos leads immobiliers.
           </h2>
         </Reveal>
@@ -26,10 +26,10 @@ export default function Features() {
             <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-coral/20 bg-coral/[0.05] p-7">
               <div>
                 <Fire weight="fill" className="h-8 w-8 text-coral" />
-                <h3 className="mt-5 text-xl font-medium text-white">
+                <h3 className="mt-5 text-xl font-medium text-text">
                   Repérez les vendeurs en priorité
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-500">
                   Alerte instantanée sur les demandes d&apos;estimation, vos
                   mandats potentiels. Vous rappelez les bons contacts en premier.
                 </p>
@@ -45,12 +45,12 @@ export default function Features() {
 
           {/* F2 - Tri automatique (large) */}
           <Reveal className="md:col-span-1 lg:col-span-4">
-            <article className="h-full rounded-2xl border border-white/10 bg-ink-900/50 p-7">
+            <article className="h-full rounded-2xl border border-black/10 bg-ink-900/50 p-7">
               <FunnelSimple weight="duotone" className="h-8 w-8 text-accent-soft" />
-              <h3 className="mt-5 text-xl font-medium text-white">
+              <h3 className="mt-5 text-xl font-medium text-text">
                 Répondez avant vos concurrents
               </h3>
-              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-slate-400">
+              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-slate-500">
                 Vos réponses sont prêtes en quelques secondes. Le premier qui
                 répond décroche le mandat : ce sera vous.
               </p>
@@ -59,12 +59,12 @@ export default function Features() {
 
           {/* F3 - Réponses personnalisées */}
           <Reveal className="md:col-span-1 lg:col-span-2">
-            <article className="h-full rounded-2xl border border-white/10 bg-ink-900/50 p-7">
+            <article className="h-full rounded-2xl border border-black/10 bg-ink-900/50 p-7">
               <PenNib weight="duotone" className="h-8 w-8 text-accent-soft" />
-              <h3 className="mt-5 text-lg font-medium text-white">
+              <h3 className="mt-5 text-lg font-medium text-text">
                 Vous restez maître
               </h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-400">
+              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-500">
                 Vous validez chaque réponse. Rien ne part sans vous.
               </p>
             </article>
@@ -72,12 +72,12 @@ export default function Features() {
 
           {/* F4 - Relances automatiques */}
           <Reveal className="md:col-span-1 lg:col-span-2">
-            <article className="h-full rounded-2xl border border-white/10 bg-ink-900/50 p-7">
+            <article className="h-full rounded-2xl border border-black/10 bg-ink-900/50 p-7">
               <ArrowsClockwise weight="duotone" className="h-8 w-8 text-accent-soft" />
-              <h3 className="mt-5 text-lg font-medium text-white">
+              <h3 className="mt-5 text-lg font-medium text-text">
                 Ne relancez plus à la main
               </h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-400">
+              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-500">
                 Les prospects sans réponse sont relancés pour vous, au bon
                 moment.
               </p>
@@ -86,13 +86,13 @@ export default function Features() {
 
           {/* F5 - Tableau de bord (pleine largeur) */}
           <Reveal className="md:col-span-2 lg:col-span-6">
-            <article className="flex h-full flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-ink-900/50 p-7 md:flex-row md:items-center">
+            <article className="flex h-full flex-col items-start justify-between gap-6 rounded-2xl border border-black/10 bg-ink-900/50 p-7 md:flex-row md:items-center">
               <div className="max-w-[52ch]">
                 <ChartLineUp weight="duotone" className="h-8 w-8 text-accent-soft" />
-                <h3 className="mt-5 text-xl font-medium text-white">
+                <h3 className="mt-5 text-xl font-medium text-text">
                   Gardez l&apos;œil sur tout
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-500">
                   Un tableau de bord clair de tous vos contacts : reçus,
                   réponses, relances, mandats chauds du jour.
                 </p>
@@ -105,12 +105,12 @@ export default function Features() {
                 ].map((b) => (
                   <div
                     key={b.k}
-                    className="rounded-xl border border-white/10 bg-ink-950 p-3 text-center"
+                    className="rounded-xl border border-black/10 bg-ink-950 p-3 text-center"
                   >
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10">
                       <div className="h-full w-2/3 rounded-full bg-accent/70" />
                     </div>
-                    <p className="mt-2 text-xs font-medium text-white">{b.k}</p>
+                    <p className="mt-2 text-xs font-medium text-text">{b.k}</p>
                     <p className="text-[11px] text-slate-500">{b.v}</p>
                   </div>
                 ))}

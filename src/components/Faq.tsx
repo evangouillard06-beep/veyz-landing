@@ -28,16 +28,16 @@ function Item({ q, a, index }: { q: string; a: string; index: number }) {
 
   return (
     <Reveal delay={index * 0.05}>
-      <div className="border-b border-white/10">
+      <div className="border-b border-black/10">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           className="flex w-full items-center justify-between gap-4 py-6 text-left"
         >
-          <span className="text-lg font-medium text-white">{q}</span>
+          <span className="text-lg font-medium text-text">{q}</span>
           <span
-            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-accent-soft transition-transform duration-200 motion-reduce:transition-none ${
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-black/10 text-accent-soft transition-transform duration-200 motion-reduce:transition-none ${
               open ? "rotate-45" : ""
             }`}
           >
@@ -51,7 +51,7 @@ function Item({ q, a, index }: { q: string; a: string; index: number }) {
           }`}
         >
           <div className="overflow-hidden">
-            <p className="max-w-[68ch] pb-6 text-[15px] leading-relaxed text-slate-400">
+            <p className="max-w-[68ch] pb-6 text-[15px] leading-relaxed text-slate-500">
               {a}
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function Faq() {
               <span className="text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
                 Questions fréquentes
               </span>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">
                 Vos objections, sans détour.
               </h2>
             </div>

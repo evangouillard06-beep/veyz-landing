@@ -12,15 +12,15 @@ const STATS = [
 
 export default function Stats() {
   return (
-    <section className="relative border-y border-white/5 bg-ink-900/40 py-14">
+    <section className="relative border-y border-black/5 bg-ink-900/40 py-14">
       <div className="mx-auto grid max-w-shell grid-cols-1 gap-10 px-4 sm:grid-cols-3 sm:px-6">
         {STATS.map((stat, i) => (
           <Reveal key={stat.label} delay={i * 0.08}>
             <div className="text-center sm:text-left">
-              <div className="text-4xl font-semibold tracking-tight text-white lg:text-5xl">
+              <div className="text-4xl font-semibold tracking-tight text-text lg:text-5xl">
                 <Counter to={stat.value} suffix={stat.suffix} />
               </div>
-              <p className="mt-2 text-sm text-slate-400">{stat.label}</p>
+              <p className="mt-2 text-sm text-slate-500">{stat.label}</p>
             </div>
           </Reveal>
         ))}

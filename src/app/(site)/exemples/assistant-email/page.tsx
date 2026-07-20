@@ -39,7 +39,7 @@ export default function AssistantEmailPage() {
           <div>
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+              className="group inline-flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-text"
             >
               <ArrowLeft
                 weight="bold"
@@ -48,16 +48,16 @@ export default function AssistantEmailPage() {
               Accueil
             </Link>
 
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+            <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
               Un exemple d&apos;automatisation sur-mesure
             </span>
 
-            <h1 className="mt-5 text-balance text-[clamp(2.1rem,7vw,3.6rem)] font-semibold leading-[1.05] tracking-tight text-white">
+            <h1 className="mt-5 text-balance text-[clamp(2.1rem,7vw,3.6rem)] font-semibold leading-[1.05] tracking-tight text-text">
               Répondez à vos leads{" "}
               <span className="text-accent-soft">avant vos concurrents.</span>
             </h1>
 
-            <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-slate-400">
+            <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-slate-500">
               Le premier qui répond décroche le mandat. Cet assistant lit vos
               emails (SeLoger, Leboncoin, contacts directs), repère les vendeurs
               et acheteurs sérieux et prépare votre réponse. Vous validez, vous
@@ -83,8 +83,8 @@ export default function AssistantEmailPage() {
       {/* Cadrage HAUT : ceci n'est qu'UN exemple, on conçoit le vôtre sur-mesure. */}
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-accent/20 bg-accent/[0.05] p-5 sm:flex-row sm:items-center">
-          <p className="text-[15px] leading-relaxed text-slate-300">
-            <span className="font-medium text-white">
+          <p className="text-[15px] leading-relaxed text-slate-600">
+            <span className="font-medium text-text">
               Un exemple concret de ce que nous créons pour une agence.
             </span>{" "}
             L&apos;assistant email ci-dessous n&apos;est qu&apos;une
@@ -93,7 +93,7 @@ export default function AssistantEmailPage() {
           </p>
           <Link
             href="/methode"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors hover:text-white"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors hover:text-text"
           >
             Comment on procède
             <ArrowUpRight

@@ -49,13 +49,13 @@ export default function ContactPage() {
         />
         <div className="relative mx-auto max-w-shell px-4 sm:px-6">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+            <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
               Audit gratuit
             </span>
-            <h1 className="mt-6 max-w-[18ch] text-balance text-[clamp(2rem,6vw,3.25rem)] font-semibold leading-[1.06] tracking-tight text-white">
+            <h1 className="mt-6 max-w-[18ch] text-balance text-[clamp(2rem,6vw,3.25rem)] font-semibold leading-[1.06] tracking-tight text-text">
               Parlons de votre agence.
             </h1>
-            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-400">
+            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-500">
               Dites-nous simplement qui vous êtes et ce qui vous prend du temps.
               On revient vers vous rapidement pour convenir d&apos;un créneau
               d&apos;audit — gratuit et sans engagement.
@@ -68,7 +68,7 @@ export default function ContactPage() {
               <ol className="flex flex-col gap-6">
                 {STEPS.map((s, i) => (
                   <li key={s.title} className="flex gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-ink-800">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-black/10 bg-ink-800">
                       <s.icon
                         weight="fill"
                         className="h-5 w-5 text-accent-soft"
@@ -76,10 +76,10 @@ export default function ContactPage() {
                       />
                     </span>
                     <div>
-                      <h3 className="text-base font-medium text-white">
+                      <h3 className="text-base font-medium text-text">
                         {i + 1}. {s.title}
                       </h3>
-                      <p className="mt-1 text-[15px] leading-relaxed text-slate-400">
+                      <p className="mt-1 text-[15px] leading-relaxed text-slate-500">
                         {s.body}
                       </p>
                     </div>

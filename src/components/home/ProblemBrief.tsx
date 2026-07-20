@@ -37,10 +37,10 @@ export default function ProblemBrief() {
           <span className="text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
             Le vrai problème
           </span>
-          <h2 className="mt-4 max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl lg:text-5xl">
             Votre métier, c&apos;est le terrain. Pas la répétition.
           </h2>
-          <p className="mt-5 max-w-[62ch] text-lg text-slate-400">
+          <p className="mt-5 max-w-[62ch] text-lg text-slate-500">
             Un agent immobilier passe une grande partie de sa semaine sur des
             tâches sans valeur ajoutée. Chaque heure passée à répondre, relancer
             ou ressaisir est une heure de moins sur un mandat, une estimation,
@@ -48,7 +48,7 @@ export default function ProblemBrief() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/5 sm:grid-cols-2 lg:grid-cols-4">
           {PAINS.map((pain, i) => (
             <Reveal key={pain.title} delay={i * 0.06}>
               <div className="h-full bg-ink-950 p-7">
@@ -57,10 +57,10 @@ export default function ProblemBrief() {
                   className="h-8 w-8 text-accent-soft"
                   aria-hidden
                 />
-                <h3 className="mt-5 text-lg font-medium text-white">
+                <h3 className="mt-5 text-lg font-medium text-text">
                   {pain.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-400">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-500">
                   {pain.body}
                 </p>
               </div>

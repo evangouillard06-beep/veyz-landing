@@ -28,9 +28,9 @@ export default function CtaButton({
 
   const variants = {
     primary:
-      "bg-accent-gradient text-ink-950 font-semibold shadow-[0_6px_20px_-8px_rgba(0,0,0,0.5)] hover:brightness-110",
+      "bg-accent-gradient text-[#14204a] font-semibold shadow-[0_6px_20px_-8px_rgba(0,0,0,0.5)] hover:brightness-110",
     ghost:
-      "border border-white/12 bg-white/[0.02] text-white font-medium hover:bg-white/[0.06]",
+      "border border-black/12 bg-black/[0.02] text-text font-medium hover:bg-black/[0.06]",
   };
 
   return (

@@ -79,11 +79,11 @@ export default function ProductPreview() {
       {/* Barre de fenêtre */}
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+        <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
           <Sparkle weight="fill" className="h-3.5 w-3.5 text-accent-soft" />
           Veyz · Boîte de réception
         </div>
@@ -115,10 +115,10 @@ export default function ProductPreview() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="truncate text-sm font-medium text-white">
+                  <p className="truncate text-sm font-medium text-text">
                     {lead.name}
                   </p>
-                  <span className="shrink-0 rounded-md bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">
+                  <span className="shrink-0 rounded-md bg-black/5 px-1.5 py-0.5 text-[10px] text-slate-500">
                     {lead.source}
                   </span>
                 </div>
@@ -135,7 +135,7 @@ export default function ProductPreview() {
                   Lead chaud
                 </span>
               ) : (
-                <span className="shrink-0 rounded-full bg-white/5 px-2 py-1 text-[10px] text-slate-400">
+                <span className="shrink-0 rounded-full bg-black/5 px-2 py-1 text-[10px] text-slate-500">
                   {lead.category}
                 </span>
               )}
@@ -165,17 +165,17 @@ export default function ProductPreview() {
                   À valider
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-slate-300">
+              <p className="text-xs leading-relaxed text-slate-600">
                 Bonjour {current.name.split(" ")[0]}, merci pour votre message
                 concernant{" "}
-                <span className="text-white">
+                <span className="text-text">
                   {current.subject.toLowerCase()}
                 </span>
                 . Je vous propose un créneau dès demain pour en discuter de vive
                 voix.
               </p>
               <div className="mt-3 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-[11px] font-semibold text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-[11px] font-semibold text-text">
                   <PaperPlaneTilt weight="fill" className="h-3.5 w-3.5" />
                   Valider et envoyer
                 </span>

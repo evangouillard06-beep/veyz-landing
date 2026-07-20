@@ -1,33 +1,21 @@
 import type { Metadata } from "next";
-import HomeHero from "@/components/home/HomeHero";
-import ProblemBrief from "@/components/home/ProblemBrief";
-import MethodPreview from "@/components/home/MethodPreview";
-import ExamplesPreview from "@/components/home/ExamplesPreview";
-import Reassurance from "@/components/site/Reassurance";
-import CtaBand from "@/components/site/CtaBand";
+import VideoHero from "@/components/home/VideoHero";
 
 export const metadata: Metadata = {
-  title: "Automatisation pour agence immobilière — Alès, Gard | Veyz",
+  title: "Agence IA sur-mesure pour agence immobilière — Alès, Gard | Veyz",
   description:
-    "Veyz conçoit des automatisations sur-mesure pour les agences immobilières : emails, relances, annonces, standard téléphonique. Audit, création, hébergement, formation. Audit gratuit à Alès et dans le Gard.",
+    "Veyz est une agence IA sur-mesure pour les agences immobilières : on automatise vos tâches répétitives (emails, relances, annonces, rendez-vous). Audit, création, hébergement, formation. Audit gratuit à Alès et dans le Gard.",
   alternates: { canonical: "https://veyz.fr" },
   openGraph: {
-    title: "Veyz — Automatisation sur-mesure pour agences immobilières",
+    title: "Veyz — Agence IA sur-mesure pour agences immobilières",
     description:
-      "On enlève à votre agence les tâches récurrentes et chronophages. Audit gratuit — Alès, Gard, Occitanie.",
+      "Une agence IA sur-mesure, taillée pour la vôtre. Audit gratuit — Alès, Gard, Occitanie.",
     url: "https://veyz.fr",
   },
 };
 
+// Accueil = splash plein écran unique (voir VideoHero). Les sections marketing
+// détaillées vivent sur les pages dédiées (méthode, exemples, à propos, contact).
 export default function HomePage() {
-  return (
-    <>
-      <HomeHero />
-      <ProblemBrief />
-      <MethodPreview />
-      <ExamplesPreview />
-      <Reassurance />
-      <CtaBand />
-    </>
-  );
+  return <VideoHero />;
 }

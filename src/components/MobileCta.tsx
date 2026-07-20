@@ -38,7 +38,7 @@ export default function MobileCta() {
       >
         <Link
           href={siteConfig.ctaHref}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-ink-950 shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)] transition-transform active:scale-[0.98]"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-[#14204a] shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)] transition-transform active:scale-[0.98]"
         >
           {siteConfig.ctaLabel}
           <ArrowRight weight="bold" className="h-4 w-4" />

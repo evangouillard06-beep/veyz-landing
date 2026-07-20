@@ -8,7 +8,7 @@ export default function AuroraBackground() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <div className="absolute inset-0 bg-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-white/[0.06]" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-black/[0.06]" />
     </div>
   );
 }

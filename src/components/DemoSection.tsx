@@ -39,10 +39,10 @@ export default function DemoSection() {
     <section id="demo" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <Reveal>
-          <h2 className="max-w-[22ch] text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="max-w-[22ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl lg:text-5xl">
             Le tableau de bord, à explorer.
           </h2>
-          <p className="mt-5 max-w-[56ch] text-lg text-slate-400">
+          <p className="mt-5 max-w-[56ch] text-lg text-slate-500">
             Voici le tableau de bord de l&apos;assistant email. Cliquez les
             onglets — Vue d&apos;ensemble, Contacts, Brouillons, Biens, Réglages
             — filtrez, cherchez, réglez le ton des réponses. C&apos;est une démo,

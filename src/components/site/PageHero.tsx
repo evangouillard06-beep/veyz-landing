@@ -26,15 +26,15 @@ export default function PageHero({
       />
       <div className="relative mx-auto max-w-shell px-4 sm:px-6">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+          <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
             {eyebrow}
           </span>
         )}
-        <h1 className="mt-6 max-w-[20ch] text-balance text-[clamp(2rem,6vw,3.25rem)] font-semibold leading-[1.06] tracking-tight text-white">
+        <h1 className="mt-6 max-w-[20ch] text-balance text-[clamp(2rem,6vw,3.25rem)] font-semibold leading-[1.06] tracking-tight text-text">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-slate-400">
+          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-slate-500">
             {subtitle}
           </p>
         )}
