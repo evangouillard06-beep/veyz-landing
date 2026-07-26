@@ -1,22 +1,30 @@
 // Configuration centrale du site Veyz.
 //
-// Veyz = studio / agence qui conçoit des automatisations sur-mesure pour les
-// agences immobilières (Audit → Création → Hébergement → Formation).
+// Veyz = agence de conseil et d'automatisation IA pour les PME.
+// Fondateur & visage : Evan Gouillard, consultant IA.
+// Promesse : aider les PME à gagner du temps, de l'argent et de l'énergie grâce
+// à l'IA. Généraliste PME, avec l'immobilier comme secteur phare en vitrine.
 //
 // PLACEHOLDERS à renseigner avant / après mise en ligne :
-//   - formspreeEndpoint : endpoint du formulaire de contact "Audit gratuit"
+//   - formspreeEndpoint : endpoint du formulaire "Audit gratuit" (env ou dur)
 //   - contact.bookingUrl : lien du widget de réservation (Cal.com / Calendly)
 //   - contact.email      : email pro (contact@veyz.fr) quand il sera actif
 // Les composants lisent ces valeurs — ne rien coder en dur ailleurs.
 
 export const siteConfig = {
   name: "Veyz",
-  baseline:
-    "Le studio d'automatisation sur-mesure des agences immobilières.",
+  baseline: "L'IA au service des PME, simplement.",
   url: "https://veyz.fr",
   // Description par défaut (accueil). Chaque page définit sa propre metadata.
   description:
-    "Veyz conçoit des outils d'automatisation sur-mesure pour les agences immobilières : on vous enlève les tâches récurrentes et chronophages. Audit, création, hébergement et formation. Audit gratuit — Alès, Gard, Occitanie.",
+    "Veyz, l'agence de conseil et d'automatisation IA pour les PME, fondée par Evan Gouillard. On repère ce qui vous coûte du temps et de l'argent, puis on installe les solutions IA adaptées : assistant email, devis automatiques, workflows. Audit gratuit — Gard, Occitanie.",
+
+  // Fondateur — le visage de Veyz.
+  founder: {
+    name: "Evan Gouillard",
+    role: "Consultant IA",
+    signature: "Veyz — Evan Gouillard, consultant IA",
+  },
 
   // Zone desservie (ancrage SEO local). Aucune donnée inventée.
   area: {
@@ -30,30 +38,34 @@ export const siteConfig = {
   ctaHref: "/contact",
   ctaLabel: "Audit gratuit",
 
-  // Réassurance courte, réutilisable.
+  // Réassurance courte, réutilisable (les 4 promesses de l'accompagnement).
   reassurance: {
+    free: "Audit gratuit et sans engagement.",
+    tailored: "Du sur-mesure, adapté à vos moyens.",
+    rgpd: "Sécurisé et conforme au RGPD.",
+    endToEnd: "Accompagnement de A à Z.",
     control: "Vous gardez le contrôle : rien ne tourne sans votre validation.",
-    rgpd: "Données traitées de façon sécurisée et conforme au RGPD.",
-    local: "Un interlocuteur unique, ancré à Alès et dans le Gard.",
   },
 
-  // PLACEHOLDER — Endpoint Formspree du formulaire "Audit gratuit"
-  // (créer un form gratuit sur formspree.io, coller l'URL, ex. https://formspree.io/f/xxxx)
-  formspreeEndpoint: "https://formspree.io/f/mdaraykk",
+  // PLACEHOLDER — Endpoint Formspree du formulaire "Audit gratuit".
+  // Priorité à la variable d'environnement NEXT_PUBLIC_FORMSPREE_ENDPOINT ;
+  // repli sur la valeur ci-dessous. (créer un form sur formspree.io)
+  formspreeEndpoint:
+    process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/mdaraykk",
 
   // Canaux de contact (placeholders — à renseigner par Evan).
   contact: {
     // Email pro à venir : contact@veyz.fr (laisser vide tant qu'il n'est pas actif).
     email: "",
     // PLACEHOLDER — lien de réservation en ligne (Cal.com / Calendly).
-    // Vide = on affiche un état "bientôt disponible" à la place du widget.
-    bookingUrl: "",
+    // Priorité à NEXT_PUBLIC_BOOKING_URL ; vide = état "bientôt disponible".
+    bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "",
   },
 
   // Navigation principale (vraies pages, pensées SEO).
   nav: [
     { label: "Méthode", href: "/methode" },
-    { label: "Assistant email", href: "/#demo" },
+    { label: "Exemple", href: "/#exemple" },
     { label: "À propos", href: "/a-propos" },
     { label: "Contact", href: "/contact" },
   ],

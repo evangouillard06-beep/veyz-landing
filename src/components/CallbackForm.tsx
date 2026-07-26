@@ -8,7 +8,7 @@ type Status = "idle" | "loading" | "success" | "error";
 
 type Fields = {
   nom: string;
-  agence: string;
+  entreprise: string;
   telephone: string;
   email: string;
   message: string;
@@ -16,14 +16,14 @@ type Fields = {
 
 const EMPTY: Fields = {
   nom: "",
-  agence: "",
+  entreprise: "",
   telephone: "",
   email: "",
   message: "",
 };
 
 const fieldClass =
-  "w-full rounded-xl border border-black/10 bg-ink-950/80 px-4 py-3 text-[15px] text-text placeholder:text-slate-600 outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/30";
+  "w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-text placeholder:text-text-faint outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/25";
 
 export default function CallbackForm() {
   const [fields, setFields] = useState<Fields>(EMPTY);
@@ -42,8 +42,8 @@ export default function CallbackForm() {
   function validate(): boolean {
     const next: Partial<Record<keyof Fields, string>> = {};
     if (fields.nom.trim().length < 2) next.nom = "Indiquez votre nom.";
-    if (fields.agence.trim().length < 2)
-      next.agence = "Indiquez le nom de votre agence.";
+    if (fields.entreprise.trim().length < 2)
+      next.entreprise = "Indiquez le nom de votre entreprise.";
     const phoneDigits = fields.telephone.replace(/[^0-9]/g, "");
     if (phoneDigits.length < 8)
       next.telephone = "Indiquez un numéro de téléphone valide.";
@@ -74,13 +74,13 @@ export default function CallbackForm() {
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
           Nom: fields.nom,
-          Agence: fields.agence,
+          Entreprise: fields.entreprise,
           Téléphone: fields.telephone,
           Email: fields.email || "(non renseigné)",
           Message: fields.message || "(aucun)",
           // `email` en minuscule : Formspree l'utilise comme adresse de réponse.
           ...(fields.email ? { email: fields.email } : {}),
-          _subject: `Demande d'audit gratuit - ${fields.agence}`,
+          _subject: `Demande d'audit gratuit - ${fields.entreprise}`,
         }),
       });
       if (res.ok) {
@@ -103,7 +103,7 @@ export default function CallbackForm() {
         <p className="mt-5 text-lg font-medium text-text">
           Merci, votre demande d&apos;audit est bien arrivée.
         </p>
-        <p className="mt-2 max-w-[34ch] text-sm text-slate-500">
+        <p className="mt-2 max-w-[34ch] text-sm text-text-muted">
           On revient vers vous très rapidement pour convenir d&apos;un créneau.
         </p>
       </div>
@@ -137,12 +137,12 @@ export default function CallbackForm() {
           autoComplete="name"
         />
         <Field
-          id="agence"
-          label="Agence"
+          id="entreprise"
+          label="Entreprise"
           required
-          value={fields.agence}
-          onChange={(v) => update("agence", v)}
-          error={errors.agence}
+          value={fields.entreprise}
+          onChange={(v) => update("entreprise", v)}
+          error={errors.entreprise}
           autoComplete="organization"
         />
         <Field
@@ -168,8 +168,8 @@ export default function CallbackForm() {
       </div>
 
       <div className="mt-4 flex flex-col gap-2">
-        <label htmlFor="message" className="text-sm font-medium text-slate-600">
-          Message <span className="text-slate-600">(optionnel)</span>
+        <label htmlFor="message" className="text-sm font-medium text-text-muted">
+          Message <span className="text-text-faint">(optionnel)</span>
         </label>
         <textarea
           id="message"
@@ -185,7 +185,7 @@ export default function CallbackForm() {
       {status === "error" && (
         <p
           role="alert"
-          className="mt-4 flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-400/10 px-3 py-2.5 text-sm text-rose-200"
+          className="mt-4 flex items-center gap-2 rounded-xl border border-danger/30 bg-danger/[0.06] px-3 py-2.5 text-sm text-danger"
         >
           <Warning weight="fill" className="h-4 w-4 shrink-0" />
           {endpointReady
@@ -197,7 +197,7 @@ export default function CallbackForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-[15px] font-semibold text-[#14204a] transition-[filter] hover:brightness-110 disabled:opacity-70"
+        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-accent-deep disabled:opacity-70"
       >
         {status === "loading" ? (
           <>
@@ -209,7 +209,7 @@ export default function CallbackForm() {
         )}
       </button>
 
-      <p className="mt-3 text-center text-xs text-slate-500">
+      <p className="mt-3 text-center text-xs text-text-faint">
         Audit gratuit et sans engagement. Vos données restent confidentielles.
       </p>
     </form>
@@ -241,10 +241,10 @@ function Field({
 }: FieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-slate-600">
+      <label htmlFor={id} className="text-sm font-medium text-text-muted">
         {label}{" "}
-        {required && <span className="text-accent-soft">*</span>}
-        {optional && <span className="text-slate-600">(optionnel)</span>}
+        {required && <span className="text-accent">*</span>}
+        {optional && <span className="text-text-faint">(optionnel)</span>}
       </label>
       <input
         id={id}
@@ -259,7 +259,7 @@ function Field({
         className={fieldClass}
       />
       {error && (
-        <span id={`${id}-error`} className="text-xs text-rose-300">
+        <span id={`${id}-error`} className="text-xs text-danger">
           {error}
         </span>
       )}

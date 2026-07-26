@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-// apple-touch-icon (180x180) généré : monogramme V émeraude sur fond sombre.
+// apple-touch-icon (180x180) : monogramme V indigo sur fond blanc.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
@@ -16,10 +16,11 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0A0E1A",
-          color: "#22D3EE",
+          background: "#FFFFFF",
+          color: "#4F46E5",
           fontSize: 110,
           fontWeight: 700,
+          fontFamily: "sans-serif",
         }}
       >
         V

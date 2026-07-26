@@ -1,16 +1,23 @@
 import {
-  HandPalm,
+  HandCoins,
+  Handshake,
   ShieldCheck,
-  MapPin,
+  Path,
 } from "@phosphor-icons/react/dist/ssr";
-import { siteConfig } from "@/lib/config";
 import Reveal from "@/components/Reveal";
 
+// Les 4 promesses de l'accompagnement Veyz. Aucune donnée inventée :
+// ce sont des engagements de méthode, pas des statistiques.
 const POINTS = [
   {
-    icon: HandPalm,
-    title: "Vous gardez la main",
-    body: "Rien ne s'exécute dans votre dos. Vous validez, vous décidez, et vous pouvez tout arrêter à tout moment. L'outil vous fait gagner du temps, il ne vous remplace pas.",
+    icon: Handshake,
+    title: "Audit gratuit, sans engagement",
+    body: "On commence par être utile. L'audit ne coûte rien et ne vous engage à rien : vous repartez avec un plan clair, que vous avanciez avec nous ou non.",
+  },
+  {
+    icon: HandCoins,
+    title: "Du sur-mesure, adapté à vos moyens",
+    body: "Pas de forfait imposé. On conçoit ce dont vous avez réellement besoin et on fixe le tarif ensemble, après l'audit, en fonction de vos moyens.",
   },
   {
     icon: ShieldCheck,
@@ -18,32 +25,41 @@ const POINTS = [
     body: "Vos données et celles de vos clients sont traitées de façon sécurisée et conforme au RGPD, hébergées et surveillées par nos soins.",
   },
   {
-    icon: MapPin,
-    title: "Un interlocuteur local",
-    body: `Un studio indépendant, ancré à ${siteConfig.area.city} et dans le ${siteConfig.area.department}. Un seul interlocuteur, joignable, qui connaît votre dossier.`,
+    icon: Path,
+    title: "Accompagnement de A à Z",
+    body: "De l'audit à la maintenance : on conçoit, on installe, on forme votre équipe et on reste joignable. Un seul interlocuteur, qui connaît votre dossier.",
   },
 ];
 
 export default function Reassurance() {
   return (
-    <section className="relative border-y border-black/10 bg-ink-950/60 py-24 sm:py-32">
+    <section className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <Reveal>
-          <h2 className="max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">
+          <span className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
+            Pourquoi Veyz
+          </span>
+          <h2 className="mt-4 max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">
             Automatiser, sans perdre le contrôle.
           </h2>
         </Reveal>
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {POINTS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08}>
-              <div className="h-full">
-                <span className="grid h-12 w-12 place-items-center rounded-xl border border-black/10 bg-ink-800">
-                  <p.icon weight="fill" className="h-6 w-6 text-accent-soft" aria-hidden />
+            <Reveal key={p.title} delay={i * 0.06}>
+              <div className="flex h-full gap-5 rounded-2xl border border-line bg-white p-7">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-mist">
+                  <p.icon
+                    weight="fill"
+                    className="h-6 w-6 text-accent"
+                    aria-hidden
+                  />
                 </span>
-                <h3 className="mt-5 text-lg font-medium text-text">{p.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-500">
-                  {p.body}
-                </p>
+                <div>
+                  <h3 className="text-lg font-medium text-text">{p.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-text-muted">
+                    {p.body}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ))}

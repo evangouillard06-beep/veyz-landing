@@ -1,56 +1,62 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Inter } from "next/font/google";
 import { siteConfig } from "@/lib/config";
 import "./globals.css";
+
+// Typographie : Inter (next/font, self-hosted, sans layout shift).
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default:
-      "Veyz — Automatisation sur-mesure pour agences immobilières | Alès, Gard",
+    default: "Veyz — Consultant IA pour PME | Automatisation, Gard & Occitanie",
     template: "%s · Veyz",
   },
   description: siteConfig.description,
   keywords: [
-    "automatisation agence immobilière",
-    "automatisation IA immobilier",
-    "assistant email agence immobilière",
-    "audit automatisation immobilier",
-    "automatisation immobilier Alès",
-    "automatisation immobilier Gard",
-    "gagner du temps agence immobilière",
-    "studio automatisation Occitanie",
+    "consultant IA Gard",
+    "automatisation PME Gard",
+    "audit IA entreprise Gard",
+    "consultant intelligence artificielle Occitanie",
+    "automatisation entreprise Alès Nîmes",
+    "assistant email",
+    "devis automatiques IA",
+    "workflows n8n PME",
+    "gagner du temps entreprise IA",
   ],
-  authors: [{ name: "Veyz" }],
-  creator: "Veyz",
+  authors: [{ name: siteConfig.founder.name }],
+  creator: siteConfig.founder.name,
+  publisher: siteConfig.name,
   alternates: { canonical: siteConfig.url },
   openGraph: {
     type: "website",
     locale: "fr_FR",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title:
-      "Veyz — Automatisation sur-mesure pour agences immobilières",
+    title: "Veyz — Consultant IA pour PME | Automatisation, Gard & Occitanie",
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Veyz — Automatisation sur-mesure pour agences immobilières",
+    title: "Veyz — Consultant IA pour PME",
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F6F7FB",
+  themeColor: "#FFFFFF",
   colorScheme: "light",
 };
 
-// JSON-LD : studio/agence de services (ProfessionalService, sous-type de
-// LocalBusiness). Aucune donnée inventée — uniquement la zone desservie réelle,
-// le nom et l'URL. Pas d'adresse ni de téléphone tant qu'ils ne sont pas réels.
+// JSON-LD : service professionnel local (ProfessionalService, sous-type de
+// LocalBusiness) + fondateur. Aucune donnée inventée — uniquement la zone
+// desservie réelle, le nom, l'URL et le fondateur. Pas d'adresse ni de
+// téléphone tant qu'ils ne sont pas réels.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -63,29 +69,28 @@ const jsonLd = {
   slogan: siteConfig.baseline,
   priceRange: "Sur devis",
   knowsLanguage: "fr",
+  founder: {
+    "@type": "Person",
+    name: siteConfig.founder.name,
+    jobTitle: siteConfig.founder.role,
+  },
   areaServed: [
-    { "@type": "City", name: siteConfig.area.city },
     { "@type": "AdministrativeArea", name: siteConfig.area.department },
     { "@type": "AdministrativeArea", name: siteConfig.area.region },
   ],
   address: {
     "@type": "PostalAddress",
-    addressLocality: siteConfig.area.city,
     addressRegion: siteConfig.area.region,
     addressCountry: "FR",
   },
-  serviceType: "Automatisation et IA pour agences immobilières",
-  audience: {
-    "@type": "Audience",
-    audienceType: "Agences immobilières",
-  },
+  serviceType: "Conseil et automatisation par l'intelligence artificielle pour PME",
   makesOffer: {
     "@type": "Offer",
-    name: "Audit automatisation gratuit",
+    name: "Audit IA gratuit",
     price: "0",
     priceCurrency: "EUR",
     description:
-      "Audit gratuit des tâches chronophages d'une agence immobilière, sans engagement.",
+      "Audit gratuit et sans engagement des tâches chronophages d'une PME, avec chiffrage de ce qu'elles coûtent.",
   },
 };
 
@@ -95,11 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="fr"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"

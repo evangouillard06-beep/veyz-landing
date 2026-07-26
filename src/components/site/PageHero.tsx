@@ -26,7 +26,7 @@ export default function PageHero({
       />
       <div className="relative mx-auto max-w-shell px-4 sm:px-6">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-mist px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-accent">
             {eyebrow}
           </span>
         )}
@@ -34,7 +34,7 @@ export default function PageHero({
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-slate-500">
+          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-text-muted">
             {subtitle}
           </p>
         )}

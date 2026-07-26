@@ -6,20 +6,24 @@ import Reveal from "./Reveal";
 
 const FAQ = [
   {
-    q: "L'IA va-t-elle écrire n'importe quoi à mes clients ?",
-    a: "Non. Veyz prépare un brouillon. Vous le relisez et l'envoyez vous-même. Rien ne part sans vous.",
+    q: "L'IA va-t-elle décider ou écrire à ma place ?",
+    a: "Non. Les outils qu'on met en place préparent le travail — un brouillon, un devis, une relance. Vous validez avant que ça parte. Vous gardez le contrôle de bout en bout.",
+  },
+  {
+    q: "Est-ce que c'est réservé à un secteur en particulier ?",
+    a: "Non. Veyz accompagne les PME de tous secteurs. L'immobilier est notre exemple phare, mais la méthode — audit, chiffrage, solutions IA — s'applique à votre métier.",
+  },
+  {
+    q: "Combien ça coûte ?",
+    a: "L'audit est gratuit. Le reste dépend de ce qu'on automatise et de vos moyens : on fixe le tarif ensemble, après l'audit, une fois qu'on sait ce qui vous fera vraiment gagner du temps. Pas de forfait imposé.",
   },
   {
     q: "Mes données sont-elles en sécurité ?",
-    a: "Oui, traitées de façon sécurisée et conforme au RGPD. Vous gardez le contrôle.",
+    a: "Oui, traitées de façon sécurisée et conforme au RGPD, hébergées et surveillées par nos soins. Vous gardez la main.",
   },
   {
-    q: "C'est compliqué à mettre en place ?",
-    a: "Non. On connecte votre boîte mail et on s'occupe de tout. Opérationnel en moins d'une heure.",
-  },
-  {
-    q: "Ça remplace mon logiciel / CRM ?",
-    a: "Non. Veyz travaille en amont, sur vos emails, et se complète avec vos outils.",
+    q: "Est-ce compliqué à mettre en place ?",
+    a: "Non. On s'occupe de l'installation et on branche l'outil à votre fonctionnement existant. Vous n'avez rien à installer, et on forme votre équipe.",
   },
 ];
 
@@ -63,12 +67,12 @@ function Item({ q, a, index }: { q: string; a: string; index: number }) {
 
 export default function Faq() {
   return (
-    <section id="faq" className="relative py-24 sm:py-32">
+    <section id="faq" className="relative bg-mist py-24 sm:py-32">
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <span className="text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+              <span className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
                 Questions fréquentes
               </span>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">

@@ -1,12 +1,13 @@
-// Contenu éditorial partagé entre l'aperçu (accueil) et les pages détaillées.
-// Aucune donnée inventée : ni client, ni chiffre, ni témoignage.
+// Contenu éditorial partagé entre l'accueil et les pages détaillées.
+// Aucune donnée inventée : ni client, ni chiffre marché, ni témoignage.
 
 import type { Icon } from "@phosphor-icons/react";
 import {
-  MagnifyingGlass,
-  PenNib,
-  CloudCheck,
-  Student,
+  ChatCircleText,
+  Calculator,
+  Lightbulb,
+  Wrench,
+  Headset,
   EnvelopeSimple,
 } from "@phosphor-icons/react/dist/ssr";
 
@@ -18,78 +19,92 @@ export type MethodStep = {
   details: string[];
 };
 
-// Les 4 temps de l'accompagnement Veyz.
+// Les 5 étapes de l'accompagnement Veyz :
+// audit/interview → chiffrage des pertes → solutions IA → installation → maintenance.
 export const METHOD: MethodStep[] = [
   {
     n: "01",
-    icon: MagnifyingGlass,
-    title: "Audit",
+    icon: ChatCircleText,
+    title: "Audit & interview découverte",
     short:
-      "On analyse vos journées et on repère les tâches répétitives qui vous coûtent le plus de temps.",
+      "On prend le temps de comprendre votre activité, vos journées et vos outils.",
     details: [
-      "Un échange pour comprendre votre agence, vos outils et votre façon de travailler.",
-      "On liste les tâches récurrentes : emails, relances, saisie, annonces, rendez-vous.",
-      "On chiffre le temps perdu et on priorise ce qui rapporte le plus, vite.",
-      "Vous repartez avec un plan clair, même si vous ne travaillez pas avec nous.",
+      "Un échange pour comprendre votre entreprise, votre équipe et votre façon de travailler.",
+      "On liste les tâches récurrentes : emails, devis, relances, saisie, rendez-vous, reporting.",
+      "On repère les points de friction, ceux qui vous coûtent le plus, sans jugement.",
+      "Vous repartez avec une vision claire, même si vous ne travaillez pas avec nous.",
     ],
   },
   {
     n: "02",
-    icon: PenNib,
-    title: "Création sur-mesure",
+    icon: Calculator,
+    title: "Chiffrage de ce que ça vous coûte",
     short:
-      "On conçoit l'outil adapté à votre agence — pas un logiciel standard, votre outil.",
+      "On met un chiffre sur le temps, l'argent et l'énergie que votre fonctionnement actuel vous prend.",
     details: [
-      "On part de votre façon de travailler, pas d'un modèle imposé.",
-      "On construit l'automatisation et on l'ajuste avec vos retours.",
-      "Elle s'intègre à vos outils existants (boîte mail, portails, agenda).",
-      "Vous validez chaque étape avant la mise en service.",
+      "On estime les heures passées chaque semaine sur les tâches répétitives.",
+      "On traduit ce temps en coût réel — et en occasions manquées.",
+      "On priorise : ce qui rapporte le plus, le plus vite, en premier.",
+      "Vous décidez sur des faits, pas sur une promesse commerciale.",
     ],
   },
   {
     n: "03",
-    icon: CloudCheck,
-    title: "Hébergement & maintenance",
+    icon: Lightbulb,
+    title: "Recommandation de solutions IA",
     short:
-      "On met en place, on héberge et on maintient. Vous n'avez rien à installer.",
+      "On vous propose les automatisations adaptées à votre besoin — pas un catalogue imposé.",
     details: [
-      "Mise en service par nos soins : rien à télécharger, rien à configurer.",
-      "Hébergement sécurisé et conforme au RGPD, surveillé en continu.",
-      "On corrige et on fait évoluer l'outil au fil de vos besoins.",
-      "Un interlocuteur unique, joignable, quand quelque chose bouge.",
+      "Assistant email, devis automatiques, workflows n8n, relances… on choisit l'outil juste.",
+      "Des solutions pensées pour votre métier et vos moyens, pas un logiciel standard.",
+      "On vous explique simplement ce que fait chaque outil, et ses limites.",
+      "Vous validez le plan avant qu'on construise quoi que ce soit.",
     ],
   },
   {
     n: "04",
-    icon: Student,
-    title: "Formation de votre équipe",
+    icon: Wrench,
+    title: "Installation",
     short:
-      "On forme vos agents pour que l'outil devienne un réflexe, pas une contrainte.",
+      "On met en place et on branche l'outil à votre fonctionnement. Vous n'avez rien à installer.",
     details: [
-      "Prise en main simple, pensée pour des agents, pas pour des techniciens.",
-      "On accompagne toute l'équipe jusqu'à ce que ce soit fluide.",
-      "Des repères clairs pour garder la main sur ce que fait l'outil.",
-      "On reste disponibles après, pour les questions du quotidien.",
+      "Mise en service par nos soins : rien à télécharger, rien à configurer.",
+      "L'outil s'intègre à vos outils existants (boîte mail, agenda, tableur, CRM).",
+      "On règle, on teste et on ajuste avec vos retours.",
+      "On forme votre équipe pour que ça devienne un réflexe, pas une contrainte.",
+    ],
+  },
+  {
+    n: "05",
+    icon: Headset,
+    title: "Maintenance & suivi",
+    short:
+      "On reste là : on surveille, on corrige et on fait évoluer l'outil au fil de vos besoins.",
+    details: [
+      "Surveillance continue, hébergement sécurisé et conforme au RGPD.",
+      "On corrige et on améliore l'outil quand votre activité change.",
+      "Un interlocuteur unique, joignable, qui connaît votre dossier.",
+      "Vous gardez le contrôle : rien ne tourne sans votre validation.",
     ],
   },
 ];
 
 export type Example = {
-  slug: string; // page dédiée
+  slug: string;
   icon: Icon;
   title: string;
   benefit: string;
   body: string;
 };
 
-// UN SEUL exemple est réellement présenté et détaillé : l'assistant email.
-// C'est une illustration de ce que Veyz sait construire, pas la limite de son
-// offre. Les autres automatisations possibles restent ouvertes et se décident
-// après l'audit — voir la phrase de cadrage sur l'accueil et la page exemple.
+// SECTEUR PHARE mis en vitrine : l'immobilier, via l'assistant email.
+// C'est UN exemple concret de ce que Veyz sait construire, parmi d'autres
+// solutions possibles (devis automatiques, workflows…). Le sur-mesure reste la
+// promesse — voir la phrase de cadrage sur l'accueil et la page méthode.
 export const ASSISTANT_EMAIL: Example = {
   slug: "assistant-email",
   icon: EnvelopeSimple,
-  title: "Assistant email",
+  title: "Assistant email pour agences immobilières",
   benefit: "Répondez à vos leads avant vos concurrents.",
-  body: "Vos demandes (estimation, visite, achat) sont triées, priorisées et une réponse est préparée pour vous. Vous validez, vous envoyez. Rien ne part sans vous.",
+  body: "Les demandes (estimation, visite, achat) sont triées, priorisées et une réponse est préparée pour l'agent. Il valide, il envoie. Rien ne part sans lui. C'est l'un de nos exemples phares — la même méthode s'applique à d'autres métiers et d'autres tâches.",
 };

@@ -18,24 +18,24 @@ export default function CtaBand({
     <section className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-shell px-4 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-accent/20 px-6 py-14 text-center sm:px-10 sm:py-16">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-mist px-6 py-14 text-center sm:px-10 sm:py-16">
             <div
               aria-hidden
-              className="absolute inset-0 bg-grid opacity-30 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
+              className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
             />
             <div className="relative mx-auto max-w-2xl">
               <h2 className="text-balance text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">
                 {title}
               </h2>
-              <p className="mx-auto mt-5 max-w-[52ch] text-lg text-slate-600">
+              <p className="mx-auto mt-5 max-w-[52ch] text-lg text-text-muted">
                 {body}
               </p>
               <div className="mt-9 flex flex-col items-center gap-4">
                 <CtaButton size="lg" />
-                <span className="inline-flex items-center gap-2 text-sm text-slate-500">
+                <span className="inline-flex items-center gap-2 text-sm text-text-muted">
                   <SealCheck
                     weight="fill"
-                    className="h-4 w-4 shrink-0 text-accent-soft"
+                    className="h-4 w-4 shrink-0 text-accent"
                     aria-hidden
                   />
                   {siteConfig.reassurance.control}

@@ -11,13 +11,13 @@ export default function BookingCard() {
 
   return (
     <div className="panel rounded-2xl p-6 sm:p-7">
-      <span className="grid h-12 w-12 place-items-center rounded-xl border border-black/10 bg-ink-800">
-        <CalendarCheck weight="fill" className="h-6 w-6 text-accent-soft" aria-hidden />
+      <span className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-mist">
+        <CalendarCheck weight="fill" className="h-6 w-6 text-accent" aria-hidden />
       </span>
       <h3 className="mt-5 text-lg font-medium text-text">
         Réserver directement un créneau
       </h3>
-      <p className="mt-2.5 text-[15px] leading-relaxed text-slate-500">
+      <p className="mt-2.5 text-[15px] leading-relaxed text-text-muted">
         Vous préférez choisir vous-même votre horaire ? Prenez rendez-vous en
         ligne pour votre audit gratuit, quand ça vous arrange.
       </p>
@@ -27,13 +27,13 @@ export default function BookingCard() {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/12 bg-black/[0.02] px-5 py-3 text-[15px] font-medium text-text transition-colors hover:bg-black/[0.06]"
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-[15px] font-medium text-text transition-colors hover:bg-mist"
         >
           Choisir un créneau
           <ArrowUpRight weight="bold" className="h-4 w-4" />
         </a>
       ) : (
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.02] px-4 py-2.5 text-sm text-slate-500">
+        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-mist px-4 py-2.5 text-sm text-text-muted">
           Réservation en ligne bientôt disponible — en attendant, utilisez le
           formulaire.
         </p>

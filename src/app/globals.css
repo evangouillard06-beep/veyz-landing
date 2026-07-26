@@ -2,20 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-/* THÈME CLAIR — palette éclaircie (périwinkle/cyan sur fond clair). */
+/* THÈME CLAIR & SOBRE — blanc + gris très clair, encre + slate, accent indigo. */
 :root {
-  --bg: #f6f7fb;
-  --bg-soft: #eef1f8;
+  --bg: #ffffff;
+  --bg-soft: #f8fafc;
   --surface: #ffffff;
-  --accent: #8c93f7; /* périwinkle */
-  --accent-soft: #5c63df; /* accent lisible sur clair */
-  --accent-2: #74e2f2; /* cyan clair */
+  --accent: #4f46e5; /* indigo */
+  --accent-soft: #4f46e5; /* accent lisible sur clair */
+  --accent-deep: #4338ca; /* hover */
   --text: #0f172a;
-  --text-muted: #5b6478;
+  --text-muted: #475569;
+  --line: #e2e8f0;
 }
 
 * {
-  border-color: rgb(15 23 42 / 0.08);
+  border-color: var(--line);
 }
 
 html {
@@ -57,42 +58,45 @@ html.lenis body {
 }
 
 ::selection {
-  background: rgb(140 147 247 / 0.28);
+  background: rgb(79 70 229 / 0.16);
   color: #0f172a;
 }
 
-/* Grille fine décorative réutilisable — traits sombres sur fond clair. */
+/* Grille fine décorative réutilisable — traits slate très discrets. */
 .bg-grid {
   background-image: linear-gradient(
       to right,
-      rgb(124 131 245 / 0.12) 1px,
+      rgb(148 163 184 / 0.14) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgb(124 131 245 / 0.12) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(to bottom, rgb(148 163 184 / 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Dégradé de marque périwinkle → cyan — accent RARE, réservé au CTA principal. */
+/* Accent de marque : un aplat indigo plein (PAS un dégradé). Cette classe est
+   réutilisée par tous les CTA — la garder unie garantit la sobriété partout. */
 .bg-accent-gradient {
-  background-image: linear-gradient(90deg, #8c93f7 0%, #74e2f2 100%);
+  background-color: #4f46e5;
+}
+.bg-accent-gradient:hover {
+  background-color: #4338ca;
 }
 
-/* Surface pleine claire pour les panneaux.
-   Profondeur par bordure fine + légère ombre portée, sans transparence. */
+/* Surface pleine claire pour les panneaux : bordure fine + ombre douce. */
 .panel {
   background-color: #ffffff;
-  border: 1px solid rgb(15 23 42 / 0.08);
-  box-shadow: 0 12px 30px -22px rgb(30 41 89 / 0.35);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px -24px rgb(15 23 42 / 0.25);
 }
 
 /* Verre dépoli clair — conservé pour la barre de navigation au scroll.
    Repli plein sous prefers-reduced-transparency. */
 .glass {
-  background: rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / 0.8);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgb(15 23 42 / 0.08);
-  box-shadow: 0 8px 30px -18px rgb(15 23 42 / 0.35);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 30px -20px rgb(15 23 42 / 0.25);
 }
 
 @media (prefers-reduced-transparency: reduce) {

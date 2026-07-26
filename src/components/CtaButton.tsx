@@ -12,7 +12,7 @@ type CtaButtonProps = {
 
 // CTA du site : par défaut « Audit gratuit » vers la page contact.
 // Server Component, next/link pour la navigation entre pages (prefetch + SPA).
-// Le dégradé de marque n'apparaît QUE sur la variante `primary` (accent rare).
+// L'aplat indigo n'apparaît QUE sur la variante `primary`.
 export default function CtaButton({
   variant = "primary",
   size = "md",
@@ -28,9 +28,9 @@ export default function CtaButton({
 
   const variants = {
     primary:
-      "bg-accent-gradient text-[#14204a] font-semibold shadow-[0_6px_20px_-8px_rgba(0,0,0,0.5)] hover:brightness-110",
+      "bg-accent text-white font-semibold shadow-[0_10px_24px_-12px_rgba(79,70,229,0.7)] hover:bg-accent-deep",
     ghost:
-      "border border-black/12 bg-black/[0.02] text-text font-medium hover:bg-black/[0.06]",
+      "border border-line bg-white text-text font-medium hover:bg-mist",
   };
 
   return (
